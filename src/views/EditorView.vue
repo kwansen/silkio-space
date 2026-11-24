@@ -15,7 +15,7 @@ import {
 } from "@/infrastructure/api/windowEvent";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { computed, nextTick, onMounted, onUnmounted } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useDocSvc } from "@/services/document";
 import { useEditorStore } from "@/stores/editorStore";
 import { storeToRefs } from "pinia";
@@ -27,6 +27,22 @@ const { id, docEntries, content, docType, key, name, archiveId } =
   storeToRefs(editorStore);
 const { setDocEntries, setArchiveId } = editorStore;
 const { saveContent, openDocById } = useEditorAction();
+
+// 富文本组件 ref：文档切换经 loadDoc 显式灌入内容
+const richTextRef = ref<InstanceType<typeof RichText>>();
+
+// 富文本切换的显式驱动：setDoc 每次 setKey(Date.now())，key 是离散的
+// 「发生了文档切换」信号（MindMap/FlowChart 同源靠它重挂载）。不再依赖
+// content 字符串 diff——内容相等时（如两个空文档）watch 会丢动作
+watch(
+  () => editorStore.key,
+  async () => {
+    if (editorStore.docType !== "richText") return; // setDoc(null)/切画布类型也 bump key
+    await nextTick(); // 兜底，配合 flush:"post" 保证 ref 已赋值（含首挂载）
+    richTextRef.value?.loadDoc(editorStore.content);
+  },
+  { flush: "post" }, // 必须 post：pre 在父组件渲染前执行，首挂载时 ref 为 null 会丢首次加载
+);
 
 // 左侧栏可见性：store 的 leftbarApplicable 是唯一判定源（WindowControl 同源），
 // 叠加用户手动偏好与窄窗口自适应（宽度不足时自动隐藏，不写偏好）
@@ -172,10 +188,11 @@ onUnmounted(() => {
     </div>
     <div class="flex-1 min-w-[480px]">
       <div class="relative w-full h-full bg-white rounded-lg overflow-hidden">
-        <!-- 富文本不按 key 重挂载：同类型切换由组件内原地 setContent 完成 -->
+        <!-- 富文本不按 key 重挂载：文档切换由上方 watch(key) 显式调用
+             loadDoc 原地换内容，旧内容保持到新内容替换完成，避免白屏闪烁 -->
         <RichText
           v-if="docType === 'richText'"
-          :content="content"
+          ref="richTextRef"
           @on-ready="showWindow"
           @on-content-save="saveContent"
         />

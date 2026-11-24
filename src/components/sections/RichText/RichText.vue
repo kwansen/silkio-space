@@ -85,9 +85,9 @@ const createEditor = (v: any): Editor => {
       },
     }),
     onUpdate: ({ editor }) => {
-      content.value = JSON.stringify(editor.getJSON());
+      const json = JSON.stringify(editor.getJSON());
       const text = editor.getText();
-      emit("onContentSave", content.value, text, countWords(text));
+      emit("onContentSave", json, text, countWords(text));
     },
     onCreate: () => {
       editorReady.value = true;
@@ -120,29 +120,14 @@ const onScrollViewport = (os: OverlayScrollbars) => {
   editor.value.commands.updateTableOfContents();
 };
 
-interface Props {
-  content: string;
-}
-
 const editor = shallowRef<Editor>();
 // AI 编辑控制器：随编辑器创建并注册到全局注册表，供 AI 面板（RightBar）
 // 经 aiAction 分支取用；实例仅存内存，不入 pinia
 const aiController = shallowRef<RichTextAIController>();
 
-const props = defineProps<Props>();
-
-const content = ref("");
-
-onMounted(async () => {
-  const c = props.content;
-  content.value = c;
-  let v;
-  try {
-    v = JSON.parse(c);
-  } catch {
-    v = c;
-  }
-  editor.value = createEditor(v);
+// 以空文档创建：真实内容由 EditorView 在文档切换时经 loadDoc 显式灌入
+onMounted(() => {
+  editor.value = createEditor("");
   // AI 编辑适配器（参照 MindMap/FlowChart）：指令经控制器 run 走块级 ops
   // 协议改文档，Markdown 载荷按当前 schema 转换，单条事务原子可撤销
   aiController.value = new RichTextAIController(
@@ -158,27 +143,30 @@ onBeforeUnmount(() => {
   editor.value?.destroy();
 });
 
-// 富文本→富文本的文档切换不重挂载组件：原地 setContent 换内容，
-// 旧内容保持显示直到新内容替换完成，避免销毁重建带来的白屏闪烁
-watch(
-  () => props.content,
-  async (c) => {
-    const ed = editor.value;
-    if (!ed || c === content.value) return;
-    content.value = c;
-    let v;
-    try {
-      v = JSON.parse(c);
-    } catch {
-      v = c;
-    }
-    // emitUpdate: false 换内容不触发保存，避免把新文档内容当成编辑写回
-    ed.commands.setContent(v, { emitUpdate: false });
-    await nextTick();
-    await new Promise((r) => requestAnimationFrame(r));
-    emit("onReady");
-  },
-);
+// 显式换内容入口：文档切换由 EditorView watch(editorStore.key) 驱动调用，
+// 不再依赖 props.content 字符串 diff（内容相等的两次切换会丢动作）。
+// lastLoaded 守卫避免「重开当前文档」时无谓重置光标/undo；哨兵必须为
+// null 而非 ""，否则空文档首次加载会被跳过
+let lastLoaded: string | null = null;
+const loadDoc = async (c: string) => {
+  const ed = editor.value;
+  if (!ed || c === lastLoaded) return;
+  lastLoaded = c;
+  let v;
+  try {
+    v = JSON.parse(c);
+  } catch {
+    v = c;
+  }
+  // emitUpdate: false 换内容不触发保存，避免把新文档内容当成编辑写回
+  ed.commands.setContent(v, { emitUpdate: false });
+  await nextTick();
+  await new Promise((r) => requestAnimationFrame(r));
+  await new Promise((r) => requestAnimationFrame(r));
+  emit("onReady");
+};
+
+defineExpose({ loadDoc });
 </script>
 
 <template>
