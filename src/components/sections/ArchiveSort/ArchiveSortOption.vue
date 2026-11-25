@@ -33,7 +33,7 @@ const handleClick = (option: ArchiveSortOption) => {
       </span>
       <div
         class="absolute top-full w-full h-1 rounded-full"
-        :class="i.key === sort ? 'bg-purple-200' : ''"
+        :class="i.key === sort ? 'bg-purple-50' : ''"
       />
     </div>
 

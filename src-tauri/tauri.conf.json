@@ -40,8 +40,8 @@
       {
         "label": "tool",
         "title": "Silkio Space - 创建",
-        "width": 288,
-        "height": 248,
+        "width": 428,
+        "height": 264,
         "visible": false,
         "center": true,
         "alwaysOnTop": true,

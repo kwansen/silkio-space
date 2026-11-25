@@ -146,11 +146,13 @@ onUnmounted(() => {
         v-for="(d, index) in docsThisPage"
         class="h-16 flex items-center px-4 border-t border-gray-100 cursor-pointer"
         :class="
-          activeIndex % 7 === index ? 'bg-purple-100' : 'hover:bg-gray-100'
+          activeIndex % 7 === index ? 'bg-purple-50' : 'hover:bg-gray-100'
         "
         @click="openResult(d)"
       >
-        <div class="size-8 bg-gray-50 grid place-items-center rounded-md text-gray-400">
+        <div
+          class="size-8 bg-gray-50 grid place-items-center rounded-md text-gray-400"
+        >
           <doc class="size-5" v-if="d.doc_type === 'richText'" />
           <flowchart class="size-5" v-if="d.doc_type === 'flowChart'" />
           <mindmap class="size-5" v-if="d.doc_type === 'mindMap'" />

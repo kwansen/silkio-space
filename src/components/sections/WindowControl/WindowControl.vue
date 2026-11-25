@@ -38,7 +38,7 @@ defineProps<Props>();
         @click="uiStore.setLeftbarOption('docEntries')"
         :class="
           uiStore.leftbarOption === 'docEntries'
-            ? 'bg-purple-200'
+            ? 'bg-purple-50'
             : 'hover:bg-gray-100'
         "
       >
@@ -48,9 +48,7 @@ defineProps<Props>();
         class="px-2 rounded-sm cursor-pointer"
         @click="uiStore.setLeftbarOption('toc')"
         :class="
-          uiStore.leftbarOption === 'toc'
-            ? 'bg-purple-200'
-            : 'hover:bg-gray-100'
+          uiStore.leftbarOption === 'toc' ? 'bg-purple-50' : 'hover:bg-gray-100'
         "
       >
         大纲

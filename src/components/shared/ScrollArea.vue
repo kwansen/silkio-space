@@ -27,6 +27,14 @@ defineExpose({
     ref="osRef"
     v-bind="$attrs"
     :class="['w-full', 'h-full', $attrs.class]"
+    :options="{
+      scrollbars: {
+        // 默认隐藏滚动条，指针进入视口后淡入，离开后延迟淡出
+        autoHide: 'leave',
+        autoHideDelay: 200,
+        autoHideSuspend: true,
+      },
+    }"
   >
     <slot />
   </OverlayScrollbarsComponent>

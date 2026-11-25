@@ -22,7 +22,7 @@ const emit = defineEmits<{
 <template>
   <div
     class="flex items-center cursor-pointer gap-1.5 h-8 px-2.5 mb-0.5 relative rounded-md text-sm group"
-    :class="active ? 'bg-purple-100' : hovered ? 'bg-gray-100' : ''"
+    :class="active ? 'bg-purple-50' : hovered ? 'bg-gray-100' : ''"
     @click="emit('open')"
   >
     <Mindmap

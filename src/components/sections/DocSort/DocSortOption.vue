@@ -95,7 +95,7 @@ const handleClickBtn = () => {
       </span>
       <div
         class="w-full h-1 absolute top-full left-0 rounded-full"
-        :class="i.key === sort ? 'bg-purple-200' : ''"
+        :class="i.key === sort ? 'bg-purple-50' : ''"
       />
     </div>
 

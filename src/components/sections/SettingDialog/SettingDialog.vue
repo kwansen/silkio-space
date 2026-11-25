@@ -59,7 +59,7 @@ const close = () => {
           <div
             v-for="item in navList"
             class="py-2 px-4 rounded-md cursor-pointer"
-            :class="item.key === nav ? 'bg-purple-200' : 'hover:bg-gray-200 '"
+            :class="item.key === nav ? 'bg-purple-50' : 'hover:bg-gray-200 '"
             @click="nav = item.key"
           >
             {{ item.show }}

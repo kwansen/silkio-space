@@ -5,9 +5,12 @@ import FlowchartIcon from "@/components/icons/Flowchart.vue";
 import MindmapIcon from "@/components/icons/Mindmap.vue";
 import type { DocType } from "@/types/doc";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { onMounted, onUnmounted, type Component } from "vue";
+import { onMounted, onUnmounted, ref, type Component } from "vue";
 
 const action = useDocAction();
+
+// 当前激活项：↑↓ 切换、Enter 创建、鼠标悬浮同步
+const activeIndex = ref(0);
 
 interface CreateItem {
   docType: DocType;
@@ -29,10 +32,23 @@ const create = async (item: CreateItem) => {
   getCurrentWindow().hide();
 };
 
-// 键盘处理：数字 1~3（主键区/小键盘）快速创建，Esc 关闭
+// 键盘处理：↑↓ 循环切换激活项、Enter 创建当前项、数字 1~3（主键区/小键盘）
+// 快速创建、Esc 关闭
 const handleKeyDown = (event: KeyboardEvent) => {
   if (event.key === "Escape") {
     getCurrentWindow().hide();
+    return;
+  }
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    const delta = event.key === "ArrowUp" ? -1 : 1;
+    activeIndex.value =
+      (activeIndex.value + delta + items.length) % items.length;
+    return;
+  }
+  if (event.key === "Enter") {
+    event.preventDefault();
+    create(items[activeIndex.value]);
     return;
   }
   const digit = /^(Digit|Numpad)([1-3])$/.exec(event.code);
@@ -42,7 +58,8 @@ const handleKeyDown = (event: KeyboardEvent) => {
   }
 };
 
-// 窗口固定尺寸（创建时 240x192）且透明，卡片固定居中，点击卡片外即关闭
+// 窗口固定尺寸（创建时 428x264，约黄金比例 264*1.618≈428）且透明，
+// 卡片固定居中，点击卡片外即关闭
 const onDocPointerDown = (e: PointerEvent) => {
   if (!(e.target as HTMLElement | null)?.closest("[data-card]")) {
     getCurrentWindow().hide();
@@ -56,6 +73,8 @@ onMounted(async () => {
   stopOnFocus = await getCurrentWindow().onFocusChanged(
     ({ payload: focused }) => {
       if (!focused) {
+        // 关闭时重置激活项，下次唤起总是从首项开始
+        activeIndex.value = 0;
         getCurrentWindow().hide();
       }
     },
@@ -71,25 +90,59 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="w-72 px-6 py-6 select-none">
+  <div class="w-[380px] px-6 py-6 select-none">
     <div
       data-card
-      class="bg-white rounded-lg overflow-hidden p-1 shadow-[0_0_8px_rgba(0,0,0,0.12)] space-y-1"
+      class="bg-white rounded-xl overflow-hidden p-1.5 space-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.14)] ring-1 ring-black/5"
     >
       <div
         v-for="(item, index) in items"
-        class="pl-4 pr-3 h-12 flex items-center gap-3 rounded-md hover:bg-gray-100 cursor-pointer"
+        class="relative pl-4 pr-3 h-12 flex items-center gap-3 rounded-lg cursor-pointer transition-colors duration-100"
+        :class="
+          index === activeIndex
+            ? 'bg-purple-50 text-violet-700'
+            : 'text-gray-700 hover:bg-gray-50'
+        "
         @click="create(item)"
       >
-        <component :is="item.icon" class="size-5 shrink-0" />
-        <span class="flex-1">{{ item.text }}</span>
-        <span class="text-neutral-300 text-xs">{{ index + 1 }}</span>
+        <!-- 激活项左侧紫色指示条 -->
+        <span
+          v-if="index === activeIndex"
+          class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-violet-500"
+        ></span>
+        <component
+          :is="item.icon"
+          class="size-5 shrink-0 transition-colors duration-100"
+          :class="index === activeIndex ? 'text-violet-500' : 'text-gray-400'"
+        />
+        <span class="flex-1 text-sm font-medium">{{ item.text }}</span>
+        <span
+          class="size-5 grid place-items-center rounded text-[11px] transition-colors duration-100"
+          :class="
+            index === activeIndex
+              ? 'bg-violet-500 text-white'
+              : 'bg-gray-100 text-neutral-400'
+          "
+        >
+          {{ index + 1 }}
+        </span>
       </div>
       <div
-        class="border-t border-gray-100 h-8 px-3 flex items-center gap-3 text-xs text-neutral-300"
+        class="border-t border-gray-100 h-12 px-3 flex items-center gap-2 text-[11px] text-neutral-400"
       >
-        <span>1~3 创建</span>
-        <span>Esc 关闭</span>
+        <span class="flex items-center gap-1">
+          <kbd
+            class="px-1 py-px rounded bg-gray-100 text-neutral-500 font-medium"
+            >↑↓</kbd
+          >切换
+        </span>
+        <span class="flex items-center gap-1">
+          <kbd
+            class="px-1 py-px rounded bg-gray-100 text-neutral-500 font-medium"
+            >Enter</kbd
+          >创建
+        </span>
+        <span class="ml-auto">Esc 关闭</span>
       </div>
     </div>
   </div>

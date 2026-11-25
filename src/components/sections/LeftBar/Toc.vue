@@ -40,7 +40,7 @@ const indentOf = (level: number) =>
       v-for="item in richtextStore.toc"
       class="block cursor-pointer rounded-md py-1 pr-2 truncate text-sm hover:bg-gray-100"
       :style="{ paddingLeft: indentOf(item.originalLevel) }"
-      :class="item.isActive ? 'bg-purple-100 text-purple-700' : ''"
+      :class="item.isActive ? 'bg-purple-50 text-purple-700' : ''"
     >
       {{ item.textContent }}
     </a>

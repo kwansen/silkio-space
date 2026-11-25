@@ -104,7 +104,7 @@ onUnmounted(() => {
             class="size-7 grid place-items-center rounded-md cursor-pointer"
             :class="
               item.state()
-                ? 'bg-purple-100 text-purple-600'
+                ? 'bg-purple-50 text-purple-600'
                 : 'text-gray-400 hover:bg-gray-200 hover:text-gray-600'
             "
           >
