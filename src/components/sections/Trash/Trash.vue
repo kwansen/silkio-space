@@ -156,7 +156,7 @@ onKeyStroke("Enter", () => {
   <div>
     <!-- 头部：与其他四个视图一致的 h-16 + 紫色分隔线，右侧清空按钮 size-8 -->
     <div
-      class="h-16 shrink-0 flex items-center px-5 gap-4 border-b border-primary-400"
+      class="h-16 shrink-0 flex items-center px-5 gap-4 border-b border-primary-200"
     >
       <span class="flex-1 text-sm font-medium">回收站</span>
       <span class="text-xs text-muted-foreground"> {{ items.length }} 项 </span>

@@ -120,7 +120,7 @@ onUnmounted(() => {
            h-16 头部内部，位置与其他 tab 一致 -->
       <div
         class="flex h-16"
-        :class="query?.trim() ? 'border-b border-primary-400' : ''"
+        :class="query?.trim() ? 'border-b border-primary-200' : ''"
       >
         <div class="size-16 grid place-items-center">
           <Search class="size-5" />

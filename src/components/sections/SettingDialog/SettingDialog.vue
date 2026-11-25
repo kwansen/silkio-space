@@ -43,7 +43,7 @@ const close = () => {
       class="w-full max-w-2xl h-120 bg-white rounded-2xl overflow-hidden flex flex-col"
     >
       <div
-        class="h-16 text-lg shrink-0 flex items-center justify-between px-4 font-medium border-b border-primary-400"
+        class="h-16 text-lg shrink-0 flex items-center justify-between px-4 font-medium border-b border-primary-200"
       >
         设置
         <div

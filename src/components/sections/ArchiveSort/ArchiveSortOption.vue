@@ -21,19 +21,19 @@ const handleClick = (option: ArchiveSortOption) => {
 
 <template>
   <div
-    class="flex items-center h-16 px-5 gap-4 border-b border-primary-400 sticky top-0 z-10 bg-white"
+    class="flex items-center h-16 px-5 gap-4 border-b border-primary-200 sticky top-0 z-10 bg-white"
   >
     <div
       v-for="i in list"
       class="select-none relative cursor-pointer"
       @click="handleClick(i.key)"
     >
-      <span :class="i.key === sort ? 'text-primary-400' : ''">
+      <span :class="i.key === sort ? 'text-primary-700' : ''">
         {{ i.show }}
       </span>
       <div
         class="absolute top-full w-full h-1 rounded-full"
-        :class="i.key === sort ? 'bg-primary-50' : ''"
+        :class="i.key === sort ? 'bg-primary-200' : ''"
       />
     </div>
 

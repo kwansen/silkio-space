@@ -15,7 +15,7 @@ const { searchedArchives: archives, query } = storeToRefs(store);
          分隔线条件挂在搜索框上（border 在 h-16 内部），与排序 tab 头部的
          border-b 位置一致，切换 tab 时无 1px 偏移 -->
     <ArchiveSearchInput
-      :class="archives.length > 0 || query ? 'border-b border-primary-400' : ''"
+      :class="archives.length > 0 || query ? 'border-b border-primary-200' : ''"
     />
     <div
       v-if="archives.length > 0 || query"

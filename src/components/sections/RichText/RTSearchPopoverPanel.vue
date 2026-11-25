@@ -123,7 +123,7 @@ onUnmounted(() => {
         </div>
         <div class="flex items-center gap-2 pt-1">
           <button
-            class="h-8 px-3 bg-white rounded-md border border-primary-400 text-primary-400 text-xs cursor-pointer hover:bg-primary-50"
+            class="h-8 px-3 bg-white rounded-md border border-primary-200 text-primary-400 text-xs cursor-pointer hover:bg-primary-50"
             @click="editor?.commands.replace()"
           >
             替换

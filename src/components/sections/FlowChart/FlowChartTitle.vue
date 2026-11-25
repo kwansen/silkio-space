@@ -68,7 +68,7 @@ const onTitleKeydown = (e: KeyboardEvent) => {
         {{ editorStore.title || "未命名标题" }}
       </span>
       <button
-        class="size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors"
+        class="size-8 grid place-items-center rounded-md cursor-pointer text-icon-700 hover:bg-surface-100 transition-colors"
         title="编辑标题"
         @click="startTitleEdit"
       >
