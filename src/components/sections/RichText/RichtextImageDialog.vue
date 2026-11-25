@@ -20,18 +20,26 @@ const isOnline = ref(false);
   >
     <div class="w-lg px-10 pt-10 pb-4 bg-white rounded-lg">
       <div class="flex gap-4 select-none">
-        <div class="cursor-pointer" @click="isOnline = false">
+        <div
+          class="cursor-pointer"
+          :class="isOnline ? '' : 'text-primary-700'"
+          @click="isOnline = false"
+        >
           本地图片
           <div
             class="h-1 rounded-full"
-            :class="isOnline ? '' : 'bg-primary-50'"
+            :class="isOnline ? '' : 'bg-primary-200 '"
           ></div>
         </div>
-        <div class="cursor-pointer" @click="isOnline = true">
+        <div
+          class="cursor-pointer"
+          :class="isOnline ? 'text-primary-700' : ''"
+          @click="isOnline = true"
+        >
           在线图片
           <div
             class="h-1 rounded-full"
-            :class="isOnline ? 'bg-primary-50' : ''"
+            :class="isOnline ? 'bg-primary-200' : ''"
           ></div>
         </div>
       </div>
