@@ -84,26 +84,26 @@ const handleClickBtn = () => {
 </script>
 
 <template>
-  <div class="flex items-center h-16 px-5 gap-4 border-b border-purple-300">
+  <div class="flex items-center h-16 px-5 gap-4 border-b border-primary-400">
     <div
       v-for="i in list"
       class="select-none relative cursor-pointer"
       @click="handleClick(i.key)"
     >
-      <span :class="i.key === sort ? 'text-purple-400' : ''">
+      <span :class="i.key === sort ? 'text-primary-400' : ''">
         {{ i.show }}
       </span>
       <div
         class="w-full h-1 absolute top-full left-0 rounded-full"
-        :class="i.key === sort ? 'bg-purple-50' : ''"
+        :class="i.key === sort ? 'bg-primary-50' : ''"
       />
     </div>
 
     <div class="flex-1"></div>
     <div
       ref="target"
-      class="size-8 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:text-gray-700"
-      :class="show ? 'bg-gray-100' : 'hover:bg-gray-100'"
+      class="size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:text-foreground"
+      :class="show ? 'bg-surface-100' : 'hover:bg-surface-100'"
       @click="handleClickBtn"
     >
       <Plus class="size-5" />
@@ -117,7 +117,7 @@ const handleClickBtn = () => {
   >
     <div
       v-for="i in popoverList"
-      class="pl-4 pr-8 h-12 flex items-center gap-2 rounded-md hover:bg-gray-100"
+      class="pl-4 pr-8 h-12 flex items-center gap-2 rounded-md hover:bg-surface-100"
       @click="i.action()"
     >
       <component :is="i.icon" class="size-5" />

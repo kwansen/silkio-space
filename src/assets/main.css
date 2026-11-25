@@ -5,6 +5,51 @@
 @import "./scrollbar.css";
 @import "./ghost.css";
 
+/* 主题色（紫）：四个层次按用途使用
+   primary-50   列表项激活背景（DocItem、WindowControl 等）
+   primary-200  小面积激活块（按钮下方激活横条等）
+   primary-400  图标 / 主按钮底色 / 搜索高亮
+   primary-700  深色文字、深色图标 */
+@theme {
+  --color-primary-50: var(--color-purple-50);
+  --color-primary-200: var(--color-purple-200);
+  --color-primary-400: var(--color-purple-400);
+  --color-primary-700: var(--color-purple-700);
+}
+
+/* 全局文字色 token：改主题色只需改这里。
+   text-foreground           正文（=700）
+   text-muted-foreground     小字/辅助文字（=400）
+   text-foreground-300       占位符、禁用、极弱图标（=300）
+   text-foreground-500       图标默认色、label（=500）
+   text-foreground-600       图标/文字 hover 态（=600）
+   裸 CSS / canvas 传参：var(--color-foreground) 等 */
+@theme {
+  --color-foreground: var(--color-neutral-700);
+  --color-muted-foreground: var(--color-neutral-400);
+  --color-foreground-300: var(--color-neutral-300);
+  --color-foreground-500: var(--color-neutral-500);
+  --color-foreground-600: var(--color-neutral-600);
+}
+
+/* 中性背景（gray 系）：背景只允许用 surface 三档
+   surface-50   浅底：图标底块、滚动区、极浅容器
+   surface-100  最常用：hover、列表项激活、次级按钮底
+   surface-200  更强一档：按钮 hover、分隔竖线、开关关闭态、窗口底色 */
+@theme {
+  --color-surface-50: var(--color-gray-50);
+  --color-surface-100: var(--color-gray-100);
+  --color-surface-200: var(--color-gray-200);
+}
+
+/* 边框（neutral 系）：border 只允许用这两档
+   border         常规分隔线（表头下边、列表项分隔）
+   border-strong  输入框边框等需要更明显的一档 */
+@theme {
+  --color-border: var(--color-neutral-100);
+  --color-border-strong: var(--color-neutral-200);
+}
+
 * {
   font-family:
     Inter,
@@ -34,13 +79,13 @@
   -webkit-app-region: no-drag;
 }
 
-/* 与应用根节点 bg-gray-200 保持一致，避免窗口 resize（最大化/还原）时 WebView2 未重绘区域闪白 */
+/* 与应用根节点 bg-surface-200 保持一致，避免窗口 resize（最大化/还原）时 WebView2 未重绘区域闪白 */
 html,
 body {
   background-color: rgba(0, 0, 0, 0);
 }
 
 body {
-  color: var(--color-neutral-700);
+  color: var(--color-foreground);
   font-size: var(--text-sm);
 }

@@ -27,19 +27,19 @@ const list = [
 </script>
 
 <template>
-  <div
-    class="rounded-lg border border-gray-100 divide-y divide-gray-100 bg-white"
-  >
+  <div class="rounded-lg border border-border divide-y divide-border bg-white">
     <div class="flex items-center px-4 py-2.5">
-      <div class="size-10 bg-gray-200 grid place-items-center rounded-md mr-4">
+      <div
+        class="size-10 bg-surface-200 grid place-items-center rounded-md mr-4"
+      >
         <SilkioSpace bg="black" text="white" class="size-10" />
       </div>
       <div>
         <div class="text-sm mb-1">版本：{{ appVersion }}</div>
-        <div class="text-xs text-neutral-400">已是最新</div>
+        <div class="text-xs text-muted-foreground">已是最新</div>
       </div>
       <div class="flex-1"></div>
-      <div class="px-4 py-2 bg-gray-100 rounded-md">检查并更新</div>
+      <div class="px-4 py-2 bg-surface-100 rounded-md">检查并更新</div>
     </div>
     <div
       v-for="i in list"

@@ -69,7 +69,7 @@ onUnmounted(() => {
       <DocTabs />
     </div>
     <div class="flex-1 p-2">
-      <ScrollArea class="bg-gray-50 rounded-lg">
+      <ScrollArea class="bg-surface-50 rounded-lg">
         <div class="py-14 w-full max-w-176 mx-auto">
           <div class="bg-white rounded-2xl overflow-hidden">
             <DocSort v-if="tab === 'docSort'" />

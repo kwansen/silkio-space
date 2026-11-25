@@ -10,7 +10,7 @@ const aiStore = useAiStore();
 const { config, ready } = storeToRefs(aiStore);
 
 const fieldClass =
-  "h-8 w-full rounded-md border border-gray-200 bg-white px-2.5 text-sm text-gray-800 outline-none focus:border-violet-400";
+  "h-8 w-full rounded-md border 	border-border-strong bg-white px-2.5 text-sm text-foreground outline-none focus:border-primary-400";
 
 // 接口格式下拉：桌面端原生 select 样式不可控，改用自定义下拉
 const formats = [
@@ -35,7 +35,9 @@ const pickFormat = (value: "openai" | "anthropic") => {
       <span
         class="text-xs px-2 py-0.5 rounded-full"
         :class="
-          ready ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-200 text-gray-500'
+          ready
+            ? 'bg-emerald-50 text-emerald-600'
+            : 'bg-surface-200 text-neutral-500'
         "
       >
         {{ ready ? "已配置" : "未配置" }}
@@ -43,7 +45,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-gray-500">接口格式</label>
+      <label class="w-20 shrink-0 text-sm text-neutral-500">接口格式</label>
       <div ref="formatRef" class="relative flex-1">
         <button
           type="button"
@@ -54,13 +56,13 @@ const pickFormat = (value: "openai" | "anthropic") => {
             {{ formats.find((f) => f.value === config.format)?.label }}
           </span>
           <ChevronDown
-            class="size-4 text-gray-400 transition-transform"
+            class="size-4 text-muted-foreground transition-transform"
             :class="formatOpen ? 'rotate-180' : ''"
           />
         </button>
         <div
           v-if="formatOpen"
-          class="absolute z-10 mt-1 w-full rounded-md border border-gray-200 bg-white py-1 shadow-md"
+          class="absolute z-10 mt-1 w-full rounded-md border border-border-strong bg-white py-1 shadow-md"
         >
           <div
             v-for="f in formats"
@@ -68,8 +70,8 @@ const pickFormat = (value: "openai" | "anthropic") => {
             class="px-2.5 py-1.5 text-sm cursor-pointer"
             :class="
               f.value === config.format
-                ? 'bg-purple-50 text-purple-400'
-                : 'text-gray-700 hover:bg-gray-100'
+                ? 'bg-primary-50 text-primary-400'
+                : 'text-foreground hover:bg-surface-100'
             "
             @click="pickFormat(f.value)"
           >
@@ -80,7 +82,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-gray-500">接口地址</label>
+      <label class="w-20 shrink-0 text-sm text-neutral-500">接口地址</label>
       <input
         v-model="config.baseURL"
         :placeholder="
@@ -93,7 +95,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-gray-500">API Key</label>
+      <label class="w-20 shrink-0 text-sm text-neutral-500">API Key</label>
       <input
         v-model="config.apiKey"
         type="password"
@@ -103,7 +105,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-gray-500">模型名</label>
+      <label class="w-20 shrink-0 text-sm text-neutral-500">模型名</label>
       <input
         v-model="config.model"
         placeholder="如 deepseek-flash"

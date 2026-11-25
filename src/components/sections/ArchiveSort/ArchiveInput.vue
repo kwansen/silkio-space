@@ -54,7 +54,7 @@ onKeyStroke("Enter", () => {
 <template>
   <div
     ref="box"
-    class="h-10 focus-within:bg-gray-100 flex items-center gap-4 pr-4"
+    class="h-10 focus-within:bg-surface-100 flex items-center gap-4 pr-4"
   >
     <input
       ref="input"
@@ -65,13 +65,13 @@ onKeyStroke("Enter", () => {
     />
     <button
       :disabled="!name"
-      class="size-8 enabled:hover:bg-gray-200 enabled:cursor-pointer disabled:opacity-30 grid place-items-center rounded-md"
+      class="size-8 enabled:hover:bg-surface-200 enabled:cursor-pointer disabled:opacity-30 grid place-items-center rounded-md"
       @click="handleClick"
     >
       <Check class="size-5" />
     </button>
     <div
-      class="size-8 cursor-pointer grid place-items-center rounded-md text-gray-500 hover:bg-red-50 hover:text-red-500"
+      class="size-8 cursor-pointer grid place-items-center rounded-md text-neutral-500 hover:bg-red-50 hover:text-red-500"
       @click="setShow(false)"
     >
       <Close class="size-5" />

@@ -25,11 +25,11 @@ defineProps<Prop>();
     class="group size-8 shrink-0 rounded-md grid place-items-center relative"
     :class="[
       b.active()
-        ? 'bg-purple-50 text-purple-400'
+        ? 'bg-primary-50 text-primary-400'
         : b.disabled()
-          ? 'text-gray-500'
-          : 'text-gray-500 hover:text-gray-700',
-      !b.active() && !b.disabled() ? 'hover:bg-gray-200' : '',
+          ? 'text-neutral-500'
+          : 'text-neutral-500 hover:text-foreground',
+      !b.active() && !b.disabled() ? 'hover:bg-surface-200' : '',
       b.disabled() ? 'opacity-30' : 'cursor-pointer',
     ]"
     @click="b.action()"

@@ -33,7 +33,7 @@ onMounted(async () => {
 <template>
   <div
     class="relative rounded-full cursor-pointer"
-    :class="v ? 'bg-purple-300' : 'bg-gray-200'"
+    :class="v ? 'bg-primary-400' : 'bg-surface-200'"
     :style="{
       width: `${width}px`,
       height: `${height}px`,

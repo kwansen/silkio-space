@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
     :href="props.mark.attrs.href"
     target="_blank"
     rel="noopener noreferrer nofollow"
-    class="relative text-purple-400 cursor-pointer hover:underline"
+    class="relative text-primary-400 cursor-pointer hover:underline"
     @mouseenter="mouseenter"
     @mouseleave="mouseleave"
   >
@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
       @mouseleave="mouseleave"
     >
       <button
-        class="h-8 px-1 hover:bg-gray-100 flex items-center gap-1 rounded-md cursor-pointer"
+        class="h-8 px-1 hover:bg-surface-100 flex items-center gap-1 rounded-md cursor-pointer"
         @click.stop="
           props.editor.chain().focus().extendMarkRange('link').run();
           setDialog('link');
@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
         <span class="text-xs">编辑链接</span>
       </button>
       <button
-        class="h-8 px-1 hover:bg-gray-100 flex items-center gap-1 rounded-md cursor-pointer"
+        class="h-8 px-1 hover:bg-surface-100 flex items-center gap-1 rounded-md cursor-pointer"
         @click.stop="props.editor.chain().focus().unsetLink().run()"
       >
         <LinkOff class="size-5" />

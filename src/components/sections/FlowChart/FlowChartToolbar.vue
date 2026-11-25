@@ -113,20 +113,20 @@ watch(
 // 工具栏统一样式：动作按钮点击立即执行用 pointer；菜单触发器主交互是
 // 点击展开面板，用 default 光标，避免 pointer 承诺「点击即执行」
 const btnClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 const triggerClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 // 形状菜单：大图标网格（每行 4 个自动换行），无文字标签，悬停/原始 tooltip 提示名称
 const shapesMenuClass =
-  "absolute top-[calc(100%+10px)] left-0 z-10 grid grid-cols-4 gap-1 w-60 p-1.5 bg-white rounded-xl shadow-md ring-1 ring-gray-50 before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2";
+  "absolute top-[calc(100%+10px)] left-0 z-10 grid grid-cols-4 gap-1 w-60 p-1.5 bg-white rounded-xl shadow-md ring-1 ring-border before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2";
 const shapeItemClass =
-  "w-14 h-14 grid place-items-center gap-1 rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-purple-400 transition-colors";
+  "w-14 h-14 grid place-items-center gap-1 rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-primary-400 transition-colors";
 </script>
 
 <template>
   <!-- 顶部悬浮工具条 -->
   <div
-    class="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-1.5 h-11 bg-white rounded-xl shadow-md ring-1 ring-gray-50 text-gray-600"
+    class="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-1.5 h-11 bg-white rounded-xl shadow-md ring-1 ring-border text-neutral-600"
   >
     <!-- 历史 -->
     <button
@@ -146,14 +146,14 @@ const shapeItemClass =
       <Redo class="size-5" />
     </button>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <!-- 添加形状：图标触发 + 形状图标网格（每行 4 个自动换行，悬停 tooltip 提示名称） -->
     <div ref="shapeMenuRef" class="relative">
       <button
         :class="[
           triggerClass,
-          openMenu === 'add' ? 'bg-gray-100 text-gray-700' : '',
+          openMenu === 'add' ? 'bg-surface-100 text-foreground' : '',
         ]"
         title="添加形状"
         @click="toggleMenu('add')"
@@ -182,7 +182,7 @@ const shapeItemClass =
       <button
         :class="[
           triggerClass,
-          openMenu === 'replace' ? 'bg-gray-100 text-gray-700' : '',
+          openMenu === 'replace' ? 'bg-surface-100 text-foreground' : '',
         ]"
         :disabled="!hasSelection"
         title="替换选中形状"
@@ -207,7 +207,7 @@ const shapeItemClass =
       </div>
     </div>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <button :class="btnClass" title="适应视图" @click="emit('fitView')">
       <Focus class="size-5" />
@@ -216,7 +216,7 @@ const shapeItemClass =
       <Aiming class="size-5" />
     </button>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <!-- 缩放：± 步进快捷微调；百分比点击展开滑块（交互控件不走 hover 触发，避免误弹挡画布） -->
     <div ref="zoomMenuRef" class="relative flex items-center gap-0.5">
@@ -224,8 +224,8 @@ const shapeItemClass =
         <ZoomOut class="size-5" />
       </button>
       <button
-        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
-        :class="openMenu === 'zoom' ? 'bg-gray-100 text-gray-700' : ''"
+        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors"
+        :class="openMenu === 'zoom' ? 'bg-surface-100 text-foreground' : ''"
         title="缩放"
         @click="toggleMenu('zoom')"
       >
@@ -241,7 +241,7 @@ const shapeItemClass =
         class="absolute top-[calc(100%+8px)] right-0 z-10 min-w-45 flex items-center px-3.5 py-2.5 bg-white rounded-xl shadow-lg shadow-black/10 ring-1 ring-black/10"
       >
         <input
-          class="h-1 w-36 cursor-pointer appearance-none rounded-full outline-none [&::-moz-range-thumb]:h-3.5 [&::-moz-range-thumb]:w-3.5 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-purple-400 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-purple-400 [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+          class="h-1 w-36 cursor-pointer appearance-none rounded-full outline-none [&::-moz-range-thumb]:h-3.5 [&::-moz-range-thumb]:w-3.5 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-primary-400 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary-400 [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
           :style="zoomTrackStyle"
           type="range"
           min="20"

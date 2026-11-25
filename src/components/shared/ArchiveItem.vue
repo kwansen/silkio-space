@@ -73,7 +73,7 @@ const list: ListItem[] = [
       rename();
       openedKey.value = "";
     },
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     icon: Delete,
@@ -99,7 +99,7 @@ const action = useArchiveAction();
     <div
       v-else
       class="h-10 px-4 grid grid-cols-[1fr_auto] select-none relative group cursor-pointer"
-      :class="hovered || openedKey === itemKey ? 'bg-gray-100' : ''"
+      :class="hovered || openedKey === itemKey ? 'bg-surface-100' : ''"
       @click="openArchive(itemKey)"
     >
       <!-- 图标 -->
@@ -117,7 +117,7 @@ const action = useArchiveAction();
       <!-- 数据：悬浮出现"更多"按钮时隐藏，避免文字被按钮底色遮挡 -->
       <div
         v-if="meta"
-        class="whitespace-nowrap pl-4 text-right text-xs text-neutral-400 flex items-center transition-opacity"
+        class="whitespace-nowrap pl-4 text-right text-xs text-muted-foreground flex items-center transition-opacity"
         :class="hovered || openedKey === itemKey ? 'opacity-0' : ''"
       >
         {{ meta }}
@@ -127,12 +127,14 @@ const action = useArchiveAction();
            右缘（px-5）同轴，避免悬浮按钮比头部按钮更贴近边缘 -->
       <div
         v-if="hovered || openedKey === itemKey"
-        class="h-full aspect-square bg-gray-100 absolute top-0 right-0 flex items-center justify-end pr-4"
+        class="h-full aspect-square bg-surface-100 absolute top-0 right-0 flex items-center justify-end pr-4"
       >
         <div
           ref="target"
           class="size-8 grid place-items-center rounded-md relative"
-          :class="openedKey === itemKey ? 'bg-gray-200' : 'hover:bg-gray-200'"
+          :class="
+            openedKey === itemKey ? 'bg-surface-200' : 'hover:bg-surface-200'
+          "
           @click.stop="handleClickBtn"
         >
           <More class="size-5" />

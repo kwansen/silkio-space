@@ -60,7 +60,7 @@ onClickOutside(box, () => {
 <template>
   <div
     ref="box"
-    class="h-full flex items-center gap-4 pr-4 focus-within:bg-gray-100"
+    class="h-full flex items-center gap-4 pr-4 focus-within:bg-surface-100"
   >
     <input
       v-model="name"
@@ -70,13 +70,13 @@ onClickOutside(box, () => {
     />
     <button
       :disabled="name === props.name || !name"
-      class="size-8 enabled:hover:bg-gray-200 enabled:cursor-pointer rounded-md grid place-items-center disabled:opacity-30"
+      class="size-8 enabled:hover:bg-surface-200 enabled:cursor-pointer rounded-md grid place-items-center disabled:opacity-30"
       @click="handleClick"
     >
       <Check class="size-5" />
     </button>
     <div
-      class="size-8 cursor-pointer rounded-md grid place-items-center text-gray-500 hover:bg-red-50 hover:text-red-500"
+      class="size-8 cursor-pointer rounded-md grid place-items-center text-neutral-500 hover:bg-red-50 hover:text-red-500"
       @click="close"
     >
       <Close class="size-5" />

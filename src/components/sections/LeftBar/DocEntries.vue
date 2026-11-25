@@ -158,14 +158,14 @@ const handleClickBtn = () => {
 
 <template>
   <div
-    class="h-11 shrink-0 flex items-center pl-4.5 pr-4 gap-1.5 border-b border-gray-100"
+    class="h-11 shrink-0 flex items-center pl-4.5 pr-4 gap-1.5 border-b border-border"
   >
-    <Archive class="size-5 shrink-0 text-gray-400" />
+    <Archive class="size-5 shrink-0 text-muted-foreground" />
     <span class="flex-1 min-w-0 truncate">{{ name }}</span>
     <div
       ref="target"
-      class="size-8 shrink-0 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:text-gray-700"
-      :class="show ? 'bg-gray-100' : 'hover:bg-gray-100'"
+      class="size-8 shrink-0 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:text-foreground"
+      :class="show ? 'bg-surface-100' : 'hover:bg-surface-100'"
       @click="handleClickBtn"
     >
       <Plus class="size-5" />
@@ -179,7 +179,7 @@ const handleClickBtn = () => {
   >
     <div
       v-for="i in popoverList"
-      class="pl-4 pr-8 py-2 flex items-center gap-2 rounded-md hover:bg-gray-100"
+      class="pl-4 pr-8 py-2 flex items-center gap-2 rounded-md hover:bg-surface-100"
       @click="i.action()"
     >
       <component :is="i.icon" class="size-5" />

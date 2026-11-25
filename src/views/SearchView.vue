@@ -120,7 +120,7 @@ onUnmounted(() => {
            h-16 头部内部，位置与其他 tab 一致 -->
       <div
         class="flex h-16"
-        :class="query?.trim() ? 'border-b border-purple-300' : ''"
+        :class="query?.trim() ? 'border-b border-primary-400' : ''"
       >
         <div class="size-16 grid place-items-center">
           <Search class="size-5" />
@@ -136,7 +136,7 @@ onUnmounted(() => {
       </div>
 
       <EmptyHint
-        class="h-16 border-t border-gray-100"
+        class="h-16 border-t border-border"
         v-if="docsThisPage.length === 0 && !!query?.trim()"
       >
         未找到匹配的文档，尝试使用其他关键词搜索。
@@ -144,14 +144,14 @@ onUnmounted(() => {
       <div
         v-if="docsThisPage.length > 0"
         v-for="(d, index) in docsThisPage"
-        class="h-16 flex items-center px-4 border-t border-gray-100 cursor-pointer"
+        class="h-16 flex items-center px-4 border-t border-border cursor-pointer"
         :class="
-          activeIndex % 7 === index ? 'bg-purple-50' : 'hover:bg-gray-100'
+          activeIndex % 7 === index ? 'bg-primary-50' : 'hover:bg-surface-100'
         "
         @click="openResult(d)"
       >
         <div
-          class="size-8 bg-gray-50 grid place-items-center rounded-md text-gray-400"
+          class="size-8 bg-surface-50 grid place-items-center rounded-md text-muted-foreground"
         >
           <doc class="size-5" v-if="d.doc_type === 'richText'" />
           <flowchart class="size-5" v-if="d.doc_type === 'flowChart'" />
@@ -161,7 +161,7 @@ onUnmounted(() => {
           <div class="truncate">
             {{ d.title || "未命名标题" }}
           </div>
-          <div class="truncate text-xs text-neutral-400 mt-0.5">
+          <div class="truncate text-xs text-muted-foreground mt-0.5">
             {{ d.plain_text?.trim() || "暂无内容" }}
           </div>
         </div>
@@ -169,7 +169,7 @@ onUnmounted(() => {
       </div>
       <div
         v-if="docsThisPage.length > 0"
-        class="h-16 border-t border-gray-100 flex items-center gap-4 px-4 text-xs text-neutral-300"
+        class="h-16 border-t border-border flex items-center gap-4 px-4 text-xs text-neutral-300"
       >
         <span>↑↓ 选择</span>
         <span>↵ 打开</span>

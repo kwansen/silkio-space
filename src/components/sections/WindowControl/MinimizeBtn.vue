@@ -27,7 +27,7 @@ const unhover = () => {
 <template>
   <div
     class="h-full aspect-square grid place-items-center"
-    :class="isHover ? 'bg-gray-100' : ''"
+    :class="isHover ? 'bg-surface-100' : ''"
     @mouseenter="hover"
     @mouseleave="unhover"
     @click="handleClick"

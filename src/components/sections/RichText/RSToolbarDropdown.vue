@@ -33,8 +33,8 @@ onClickOutside(
 <template>
   <div
     ref="target"
-    class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-gray-500 hover:text-gray-700 cursor-pointer select-none"
-    :class="show ? 'bg-gray-200' : 'hover:bg-gray-200'"
+    class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-neutral-500 hover:text-foreground cursor-pointer select-none"
+    :class="show ? 'bg-surface-200' : 'hover:bg-surface-200'"
     @click="show = !show"
   >
     <component :is="icon" class="size-5" />
@@ -53,11 +53,11 @@ onClickOutside(
         class="px-4 h-12 flex items-center rounded-md cursor-pointer"
         :class="[
           b.active()
-            ? 'bg-purple-50 text-purple-400'
+            ? 'bg-primary-50 text-primary-400'
             : b.disabled()
-              ? 'text-gray-500'
-              : 'text-gray-500 hover:text-gray-700',
-          !b.active() && !b.disabled() ? 'hover:bg-gray-100' : '',
+              ? 'text-neutral-500'
+              : 'text-neutral-500 hover:text-foreground',
+          !b.active() && !b.disabled() ? 'hover:bg-surface-100' : '',
           b.disabled() ? 'opacity-30' : '',
         ]"
         @click="!b.disabled() && (b.action(), (show = false))"

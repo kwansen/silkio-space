@@ -45,7 +45,7 @@ onUnmounted(() => end());
     <span>{{ label }}</span>
     <div
       class="w-32 py-1 text-center rounded-md cursor-pointer"
-      :class="isRecording ? 'bg-purple-50' : 'bg-gray-200'"
+      :class="isRecording ? 'bg-primary-50' : 'bg-surface-200'"
       @click="handleClick"
     >
       <!-- 正在记录且有内容 -->

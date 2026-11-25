@@ -57,18 +57,18 @@ onKeyStroke("Enter", () => {
           <!-- 无归档时的空提示 -->
           <div
             v-if="!archives.length"
-            class="mt-20 text-center text-xs text-gray-400"
+            class="mt-20 text-center text-xs text-muted-foreground"
           >
             暂无归档，请先在主页创建
           </div>
           <div v-for="a in archives" class="px-2 h-10">
             <div
-              class="h-10 hover:bg-gray-100 rounded-md flex px-2 gap-2 items-center cursor-pointer"
+              class="h-10 hover:bg-surface-100 rounded-md flex px-2 gap-2 items-center cursor-pointer"
               @click="a.checked = !a.checked"
             >
               <CheckSquareFill
                 v-if="a.checked"
-                class="size-5 text-purple-400"
+                class="size-5 text-primary-400"
               />
               <Square v-else class="size-5" />
               <span>{{ a.name }}</span>
@@ -79,14 +79,14 @@ onKeyStroke("Enter", () => {
 
       <div class="flex justify-end gap-2 p-4">
         <button
-          class="h-9 bg-gray-100 px-4 rounded-md cursor-pointer"
+          class="h-9 bg-surface-100 px-4 rounded-md cursor-pointer"
           @click="close"
         >
           取消
         </button>
         <button
           :disabled="!archives.some((a) => a.checked)"
-          class="h-9 bg-purple-400 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
+          class="h-9 bg-primary-400 px-4 rounded-md text-white cursor-pointer disabled:bg-primary-50 disabled:cursor-default"
           @click="handleClick"
         >
           确认

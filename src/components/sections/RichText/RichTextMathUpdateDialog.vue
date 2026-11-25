@@ -55,20 +55,20 @@ onKeyStroke("Enter", () => {
         <input
           type="text"
           v-model="latex"
-          class="flex-1 h-9 rounded-md px-4 ring ring-gray-300 focus:ring-purple-300 outline-none"
+          class="flex-1 h-9 rounded-md px-4 ring ring-border-strong focus:ring-primary-400 outline-none"
         />
       </div>
       <div class="h-6"></div>
       <div class="flex justify-end gap-2">
         <button
-          class="h-9 bg-gray-100 px-4 rounded-md cursor-pointer"
+          class="h-9 bg-surface-100 px-4 rounded-md cursor-pointer"
           @click="emit('close')"
         >
           取消
         </button>
         <button
           :disabled="!latex"
-          class="h-9 bg-purple-400 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
+          class="h-9 bg-primary-400 px-4 rounded-md text-white cursor-pointer disabled:bg-primary-50 disabled:cursor-default"
           @click="handleUpdate"
         >
           更新

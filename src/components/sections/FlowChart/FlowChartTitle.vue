@@ -46,12 +46,12 @@ const onTitleKeydown = (e: KeyboardEvent) => {
 
 <template>
   <div
-    class="absolute top-2 left-2 z-10 flex items-center h-11 px-1.5 gap-1.5 bg-white rounded-xl shadow-md ring-1 ring-gray-50"
+    class="absolute top-2 left-2 z-10 flex items-center h-11 px-1.5 gap-1.5 bg-white rounded-xl shadow-md ring-1 ring-border"
   >
     <input
       v-if="titleEditing"
       ref="titleInputRef"
-      class="w-36 bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-300"
+      class="w-36 bg-transparent outline-none text-sm text-foreground placeholder:text-neutral-300"
       v-model="titleDraft"
       placeholder="未命名标题"
       title="文档标题"
@@ -62,13 +62,13 @@ const onTitleKeydown = (e: KeyboardEvent) => {
     <template v-else>
       <span
         class="max-w-36 truncate text-sm"
-        :class="editorStore.title ? 'text-gray-700' : 'text-gray-300'"
+        :class="editorStore.title ? 'text-foreground' : 'text-neutral-300'"
         :title="editorStore.title || '未命名标题'"
       >
         {{ editorStore.title || "未命名标题" }}
       </span>
       <button
-        class="size-8 grid place-items-center rounded-md cursor-pointer text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+        class="size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors"
         title="编辑标题"
         @click="startTitleEdit"
       >

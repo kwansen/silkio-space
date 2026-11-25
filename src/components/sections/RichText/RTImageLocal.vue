@@ -93,7 +93,7 @@ onKeyStroke("Enter", () => {
   <input type="file" @change="change" accept="image/*" ref="uploader" hidden />
   <div class="relative">
     <div
-      class="relative aspect-3/2 overflow-hidden bg-gray-100 text-gray-400 hover:text-gray-700 cursor-pointer mt-6 rounded-md flex flex-col justify-center items-center"
+      class="relative aspect-3/2 overflow-hidden bg-surface-100 text-muted-foreground hover:text-foreground cursor-pointer mt-6 rounded-md flex flex-col justify-center items-center"
       @click="handleClick"
     >
       <img
@@ -110,7 +110,7 @@ onKeyStroke("Enter", () => {
     <div
       v-if="previewUrl"
       @click="previewUrl = ''"
-      class="absolute size-5 grid place-items-center bg-gray-300 rounded-md cursor-pointer text-gray-600 hover:bg-red-50 hover:text-red-500 top-0 right-0 translate-x-1/2 -translate-y-1/2"
+      class="absolute size-5 grid place-items-center bg-surface-200 rounded-md cursor-pointer text-neutral-600 hover:bg-red-50 hover:text-red-500 top-0 right-0 translate-x-1/2 -translate-y-1/2"
     >
       <Close class="size-5" />
     </div>
@@ -118,14 +118,14 @@ onKeyStroke("Enter", () => {
   <div class="h-6"></div>
   <div class="flex justify-end gap-2">
     <button
-      class="h-9 bg-gray-100 px-4 rounded-md cursor-pointer"
+      class="h-9 bg-surface-100 px-4 rounded-md cursor-pointer"
       @click="close"
     >
       取消
     </button>
     <button
       :disabled="!previewUrl"
-      class="h-9 bg-purple-400 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
+      class="h-9 bg-primary-400 px-4 rounded-md text-white cursor-pointer disabled:bg-primary-50 disabled:cursor-default"
       @click="handleConfirm"
     >
       确认

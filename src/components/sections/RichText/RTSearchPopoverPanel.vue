@@ -80,22 +80,22 @@ onUnmounted(() => {
     <FocusScope autofocus>
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <div class="text-sm font-medium text-gray-700">搜索与替换</div>
+          <div class="text-sm font-medium text-foreground">搜索与替换</div>
           <div
             @click="emit('close')"
-            class="grid place-items-center size-6 rounded-md cursor-pointer text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            class="grid place-items-center size-6 rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-neutral-600"
           >
             <Close class="size-4" />
           </div>
         </div>
 
         <div
-          class="flex rounded-md items-center px-1.5 gap-1 bg-gray-100 focus-within:ring-1 focus-within:ring-purple-300"
+          class="flex rounded-md items-center px-1.5 gap-1 bg-surface-100 focus-within:ring-1 focus-within:ring-primary-400"
         >
           <input
             type="text"
             placeholder="搜索"
-            class="flex-1 h-9 bg-gray-100 outline-none text-sm"
+            class="flex-1 h-9 bg-surface-100 outline-none text-sm"
             v-model="searchTerm"
           />
           <div
@@ -104,15 +104,15 @@ onUnmounted(() => {
             class="size-7 grid place-items-center rounded-md cursor-pointer"
             :class="
               item.state()
-                ? 'bg-purple-50 text-purple-400'
-                : 'text-gray-400 hover:bg-gray-200 hover:text-gray-600'
+                ? 'bg-primary-50 text-primary-400'
+                : 'text-muted-foreground hover:bg-surface-200 hover:text-neutral-600'
             "
           >
             <component :is="item.icon" class="size-4" />
           </div>
         </div>
         <div
-          class="px-1.5 focus-within:ring-1 focus-within:ring-purple-300 rounded-md bg-gray-100"
+          class="px-1.5 focus-within:ring-1 focus-within:ring-primary-400 rounded-md bg-surface-100"
         >
           <input
             v-model="replaceTerm"
@@ -123,26 +123,26 @@ onUnmounted(() => {
         </div>
         <div class="flex items-center gap-2 pt-1">
           <button
-            class="h-8 px-3 bg-white rounded-md border border-purple-300 text-purple-400 text-xs cursor-pointer hover:bg-purple-50"
+            class="h-8 px-3 bg-white rounded-md border border-primary-400 text-primary-400 text-xs cursor-pointer hover:bg-primary-50"
             @click="editor?.commands.replace()"
           >
             替换
           </button>
           <button
-            class="h-8 px-3 bg-purple-400 rounded-md text-white text-xs cursor-pointer hover:bg-purple-400"
+            class="h-8 px-3 bg-primary-400 rounded-md text-white text-xs cursor-pointer hover:bg-primary-400"
             @click="editor?.commands.replaceAll()"
           >
             全部替换
           </button>
           <div class="flex-1"></div>
           <button
-            class="size-8 grid place-items-center rounded-md text-gray-500 cursor-pointer hover:bg-gray-100 hover:text-gray-700"
+            class="size-8 grid place-items-center rounded-md text-neutral-500 cursor-pointer hover:bg-surface-100 hover:text-foreground"
             @click="editor?.commands.goToPreviousResult()"
           >
             <ChevronUp class="size-5" />
           </button>
           <button
-            class="size-8 grid place-items-center rounded-md text-gray-500 cursor-pointer hover:bg-gray-100 hover:text-gray-700"
+            class="size-8 grid place-items-center rounded-md text-neutral-500 cursor-pointer hover:bg-surface-100 hover:text-foreground"
             @click="editor?.commands.goToNextResult()"
           >
             <ChevronDown class="size-5" />

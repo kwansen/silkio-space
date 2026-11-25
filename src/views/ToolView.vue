@@ -100,45 +100,47 @@ onUnmounted(() => {
         class="relative pl-4 pr-3 h-12 flex items-center gap-3 rounded-lg cursor-pointer transition-colors duration-100"
         :class="
           index === activeIndex
-            ? 'bg-purple-50 text-purple-400'
-            : 'text-gray-700 hover:bg-gray-50'
+            ? 'bg-primary-50 text-primary-400'
+            : 'text-foreground hover:bg-surface-50'
         "
         @click="create(item)"
       >
         <!-- 激活项左侧紫色指示条 -->
         <span
           v-if="index === activeIndex"
-          class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-purple-400"
+          class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-primary-400"
         ></span>
         <component
           :is="item.icon"
           class="size-5 shrink-0 transition-colors duration-100"
-          :class="index === activeIndex ? 'text-purple-400' : 'text-gray-400'"
+          :class="
+            index === activeIndex ? 'text-primary-400' : 'text-muted-foreground'
+          "
         />
         <span class="flex-1 text-sm font-medium">{{ item.text }}</span>
         <span
           class="size-5 grid place-items-center rounded text-[11px] transition-colors duration-100"
           :class="
             index === activeIndex
-              ? 'bg-purple-400 text-white'
-              : 'bg-gray-100 text-neutral-400'
+              ? 'bg-primary-400 text-white'
+              : 'bg-surface-100 text-muted-foreground'
           "
         >
           {{ index + 1 }}
         </span>
       </div>
       <div
-        class="border-t border-gray-100 h-12 px-3 flex items-center gap-2 text-[11px] text-neutral-400"
+        class="border-t border-border h-12 px-3 flex items-center gap-2 text-[11px] text-muted-foreground"
       >
         <span class="flex items-center gap-1">
           <kbd
-            class="px-1 py-px rounded bg-gray-100 text-neutral-500 font-medium"
+            class="px-1 py-px rounded bg-surface-100 text-neutral-500 font-medium"
             >↑↓</kbd
           >切换
         </span>
         <span class="flex items-center gap-1">
           <kbd
-            class="px-1 py-px rounded bg-gray-100 text-neutral-500 font-medium"
+            class="px-1 py-px rounded bg-surface-100 text-neutral-500 font-medium"
             >Enter</kbd
           >创建
         </span>

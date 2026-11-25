@@ -53,13 +53,13 @@ const options: {
       class="w-full aspect-square grid place-items-center cursor-pointer"
     >
       <div
-        class="size-8 rounded-md grid place-items-center hover:bg-gray-100 relative group"
+        class="size-8 rounded-md grid place-items-center hover:bg-surface-100 relative group"
         @click="setDocTab(option.key)"
       >
         <component
           :is="tab === option.key ? option.activeIcon : option.icon"
           class="size-5"
-          :class="tab === option.key ? 'text-purple-400' : 'text-gray-500'"
+          :class="tab === option.key ? 'text-primary-400' : 'text-neutral-500'"
         />
         <div
           class="hidden bg-white text-xs shadow-xs px-4 py-1 rounded-md group-hover:block absolute left-10 top-1/2 -translate-y-1/2 z-100 whitespace-nowrap"

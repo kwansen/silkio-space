@@ -16,13 +16,13 @@ const pages = computed(() =>
 
 <template>
   <div
-    class="h-16 bg-white flex justify-center items-center gap-2 border-t border-gray-100"
+    class="h-16 bg-white flex justify-center items-center gap-2 border-t border-border"
   >
     <!-- 上一页 -->
     <div
       @click="prevPage"
       class="w-9 h-9 rounded-md cursor-pointer grid place-items-center"
-      :class="[store.currentPage <= 1 ? 'opacity-40' : 'hover:bg-gray-100']"
+      :class="[store.currentPage <= 1 ? 'opacity-40' : 'hover:bg-surface-100']"
     >
       <ChevronLeft class="size-5" />
     </div>
@@ -33,8 +33,8 @@ const pages = computed(() =>
       class="w-9 h-9 rounded-md cursor-pointer grid place-items-center"
       :class="[
         page === store.currentPage
-          ? 'font-medium text-purple-400'
-          : 'hover:bg-gray-100',
+          ? 'font-medium text-primary-400'
+          : 'hover:bg-surface-100',
       ]"
     >
       {{ page === -1 ? "..." : page }}
@@ -47,7 +47,7 @@ const pages = computed(() =>
       :class="[
         store.currentPage >= store.totalPages
           ? 'opacity-40'
-          : 'hover:bg-gray-100',
+          : 'hover:bg-surface-100',
       ]"
     >
       <ChevronRight class="size-5" />

@@ -78,7 +78,7 @@ const btnList: SelfBtn[] = [
     shortcut: "",
     active: () => false,
     disabled: () => false,
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     name: "添加右侧列",
@@ -87,7 +87,7 @@ const btnList: SelfBtn[] = [
     shortcut: "",
     active: () => false,
     disabled: () => false,
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     name: "删除列",
@@ -105,7 +105,7 @@ const btnList: SelfBtn[] = [
     shortcut: "",
     active: () => false,
     disabled: () => false,
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     name: "添加下方行",
@@ -114,7 +114,7 @@ const btnList: SelfBtn[] = [
     shortcut: "",
     active: () => false,
     disabled: () => false,
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     name: "删除行",
@@ -132,7 +132,7 @@ const btnList: SelfBtn[] = [
     shortcut: "",
     active: () => false,
     disabled: () => !props.editor?.can().mergeCells(),
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     name: "拆分单元格",
@@ -141,7 +141,7 @@ const btnList: SelfBtn[] = [
     shortcut: "",
     active: () => false,
     disabled: () => !props.editor?.can().splitCell(),
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     name: "删除表格",
@@ -158,7 +158,7 @@ const btnList: SelfBtn[] = [
 <template>
   <div
     ref="rootRef"
-    class="absolute left-1/2 -translate-x-1/2 w-fit flex items-center gap-2.5 p-1.5 bg-white rounded-lg shadow-md ring ring-gray-100 text-gray-500"
+    class="absolute left-1/2 -translate-x-1/2 w-fit flex items-center gap-2.5 p-1.5 bg-white rounded-lg shadow-md ring ring-border text-neutral-500"
     :style="{ top: `${y}px` }"
   >
     <div

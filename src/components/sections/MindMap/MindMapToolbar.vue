@@ -101,20 +101,20 @@ onClickOutside(zoomMenuRef, closeMenu);
 // 工具栏统一样式：动作按钮点击立即执行用 pointer；菜单触发器主交互是
 // 点击展开面板，用 default 光标，避免 pointer 承诺「点击即执行」
 const btnClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 const triggerClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 const tileClass =
   "w-16 flex flex-col items-center gap-1 py-2 rounded-md cursor-pointer transition-colors";
 // 方向/连线选项面板：图标磁贴竖排（参照 .examples/mindmap）
 const optionMenuClass =
-  "absolute top-[calc(100%+10px)] left-0 z-10 flex flex-col items-center gap-1 p-1.5 bg-white rounded-xl shadow-md ring-1 ring-gray-50 before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2";
+  "absolute top-[calc(100%+10px)] left-0 z-10 flex flex-col items-center gap-1 p-1.5 bg-white rounded-xl shadow-md ring-1 ring-border before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2";
 </script>
 
 <template>
   <!-- 顶部悬浮工具条 -->
   <div
-    class="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-1.5 h-11 bg-white rounded-xl shadow-md ring-1 ring-gray-50"
+    class="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-1.5 h-11 bg-white rounded-xl shadow-md ring-1 ring-border"
   >
     <!-- 历史 -->
     <button
@@ -134,14 +134,14 @@ const optionMenuClass =
       <Redo class="size-5" />
     </button>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <!-- 布局方向：触发器随当前方向变化，面板为图标磁贴 -->
     <div ref="directionMenuRef" class="relative">
       <button
         :class="[
           triggerClass,
-          openMenu === 'layout' ? 'bg-gray-100 text-gray-700' : '',
+          openMenu === 'layout' ? 'bg-surface-100 text-foreground' : '',
         ]"
         title="布局方向"
         @click="toggleMenu('layout')"
@@ -155,8 +155,8 @@ const optionMenuClass =
           :class="[
             tileClass,
             d.value === direction
-              ? 'bg-violet-100 text-purple-400'
-              : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700',
+              ? 'bg-primary-50 text-primary-400'
+              : 'text-neutral-500 hover:bg-surface-100 hover:text-foreground',
           ]"
           :title="d.label"
           @click="
@@ -174,7 +174,7 @@ const optionMenuClass =
       <button
         :class="[
           triggerClass,
-          openMenu === 'edge' ? 'bg-gray-100 text-gray-700' : '',
+          openMenu === 'edge' ? 'bg-surface-100 text-foreground' : '',
         ]"
         title="连线样式"
         @click="toggleMenu('edge')"
@@ -188,8 +188,8 @@ const optionMenuClass =
           :class="[
             tileClass,
             e.value === edgeShape
-              ? 'bg-violet-100 text-purple-400'
-              : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700',
+              ? 'bg-primary-50 text-primary-400'
+              : 'text-neutral-500 hover:bg-surface-100 hover:text-foreground',
           ]"
           :title="e.label"
           @click="
@@ -214,7 +214,7 @@ const optionMenuClass =
       <ChevronsUpDown class="size-5" />
     </button>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <button :class="btnClass" title="适应视图" @click="emit('fitView')">
       <Focus class="size-5" />
@@ -223,7 +223,7 @@ const optionMenuClass =
       <Aiming class="size-5" />
     </button>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <!-- 缩放：± 步进快捷微调；百分比点击展开滑块（交互控件不走 hover 触发，避免误弹挡画布） -->
     <div ref="zoomMenuRef" class="relative flex items-center gap-0.5">
@@ -231,8 +231,8 @@ const optionMenuClass =
         <ZoomOut class="size-5" />
       </button>
       <button
-        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
-        :class="openMenu === 'zoom' ? 'bg-gray-100 text-gray-700' : ''"
+        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors"
+        :class="openMenu === 'zoom' ? 'bg-surface-100 text-foreground' : ''"
         title="缩放"
         @click="toggleMenu('zoom')"
       >
@@ -248,7 +248,7 @@ const optionMenuClass =
         class="absolute top-[calc(100%+8px)] right-0 z-10 min-w-45 flex items-center px-3.5 py-2.5 bg-white rounded-xl shadow-lg shadow-black/10 ring-1 ring-black/10"
       >
         <input
-          class="h-1 w-36 cursor-pointer appearance-none rounded-full outline-none [&::-moz-range-thumb]:h-3.5 [&::-moz-range-thumb]:w-3.5 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-purple-400 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-purple-400 [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+          class="h-1 w-36 cursor-pointer appearance-none rounded-full outline-none [&::-moz-range-thumb]:h-3.5 [&::-moz-range-thumb]:w-3.5 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-primary-400 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary-400 [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
           :style="zoomTrackStyle"
           type="range"
           min="20"
@@ -260,7 +260,7 @@ const optionMenuClass =
       </div>
     </div>
 
-    <div class="w-px h-4 bg-gray-200 mx-1"></div>
+    <div class="w-px h-4 bg-surface-200 mx-1"></div>
 
     <button :class="btnClass" title="导出 PNG" @click="emit('exportPng')">
       <Download class="size-5" />

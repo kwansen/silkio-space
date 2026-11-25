@@ -67,14 +67,14 @@ const openAiSetting = () => {
     >
       <!-- 头部 -->
       <div
-        class="h-11 shrink-0 flex items-center px-3 gap-1.5 border-b border-gray-50"
+        class="h-11 shrink-0 flex items-center px-3 gap-1.5 border-b border-border"
       >
-        <Sparkles class="size-5 text-purple-400" />
+        <Sparkles class="size-5 text-primary-400" />
         <div class="font-medium">AI 助手</div>
         <div class="flex-1"></div>
         <button
           title="清空"
-          class="text-xs text-gray-400 enabled:hover:text-gray-600 cursor-pointer disabled:cursor-default disabled:opacity-50"
+          class="text-xs text-muted-foreground enabled:hover:text-neutral-600 cursor-pointer disabled:cursor-default disabled:opacity-50"
           :disabled="busy || !messages.length"
           @click="clear"
         >
@@ -87,12 +87,12 @@ const openAiSetting = () => {
         <div class="flex flex-col gap-3 py-2">
           <div
             v-if="!messages.length && !pending"
-            class="mt-8 text-center text-xs leading-[1.9] text-gray-400"
+            class="mt-8 text-center text-xs leading-[1.9] text-muted-foreground"
           >
             与AI对话
             <template v-if="!ready">
               <br />尚未配置 AI 服务，点此<button
-                class="cursor-pointer text-purple-400 enabled:hover:text-purple-400"
+                class="cursor-pointer text-primary-400 enabled:hover:text-primary-400"
                 @click="openAiSetting"
               >
                 去配置
@@ -104,7 +104,7 @@ const openAiSetting = () => {
             <!-- 用户指令 -->
             <div v-if="m.role === 'user'" class="flex justify-end">
               <div
-                class="max-w-[85%] rounded-xl rounded-br-sm bg-violet-100 px-3 py-2 text-xs leading-5 text-gray-700 whitespace-pre-wrap wrap-break-word"
+                class="max-w-[85%] rounded-xl rounded-br-sm bg-primary-50 px-3 py-2 text-xs leading-5 text-foreground whitespace-pre-wrap wrap-break-word"
               >
                 {{ m.text }}
               </div>
@@ -120,15 +120,15 @@ const openAiSetting = () => {
             <div v-else class="flex flex-col gap-2">
               <details
                 v-if="m.reasoning"
-                class="rounded-lg bg-gray-50 px-2.5 py-1.5"
+                class="rounded-lg bg-surface-50 px-2.5 py-1.5"
               >
                 <summary
-                  class="cursor-pointer text-xs text-gray-400 select-none"
+                  class="cursor-pointer text-xs text-muted-foreground select-none"
                 >
                   思考过程
                 </summary>
                 <div
-                  class="mt-1 text-[11px] leading-5 text-gray-400 whitespace-pre-wrap"
+                  class="mt-1 text-[11px] leading-5 text-muted-foreground whitespace-pre-wrap"
                 >
                   {{ m.reasoning }}
                 </div>
@@ -136,7 +136,7 @@ const openAiSetting = () => {
               <AIMarkdown
                 v-if="m.text"
                 :value="m.text"
-                class="text-xs leading-5 text-gray-600"
+                class="text-xs leading-5 text-neutral-600"
               />
               <!-- 执行反馈链（参照 .examples AISidebar）：AI 改图指令逐步应用的结果 -->
               <div v-if="m.steps?.length" class="flex flex-col gap-1">
@@ -149,13 +149,15 @@ const openAiSetting = () => {
                     :class="
                       s.status === 'applied'
                         ? 'text-emerald-500'
-                        : 'text-gray-300'
+                        : 'text-neutral-300'
                     "
                     >{{ s.status === "applied" ? "✓" : "–" }}</span
                   >
                   <span
                     :class="
-                      s.status === 'applied' ? 'text-gray-600' : 'text-gray-400'
+                      s.status === 'applied'
+                        ? 'text-neutral-600'
+                        : 'text-muted-foreground'
                     "
                     >{{ s.label }}</span
                   >
@@ -169,13 +171,15 @@ const openAiSetting = () => {
             <details
               v-if="pending.reasoning"
               open
-              class="rounded-lg bg-gray-50 px-2.5 py-1.5"
+              class="rounded-lg bg-surface-50 px-2.5 py-1.5"
             >
-              <summary class="cursor-pointer text-xs text-gray-400 select-none">
+              <summary
+                class="cursor-pointer text-xs text-muted-foreground select-none"
+              >
                 思考中…
               </summary>
               <div
-                class="mt-1 text-[11px] leading-5 text-gray-400 whitespace-pre-wrap"
+                class="mt-1 text-[11px] leading-5 text-muted-foreground whitespace-pre-wrap"
               >
                 {{ pending.reasoning }}
               </div>
@@ -183,10 +187,12 @@ const openAiSetting = () => {
             <AIMarkdown
               v-if="pending.content && !isOpsStream(pending.content)"
               :value="pending.content"
-              class="text-xs leading-5 text-gray-600"
+              class="text-xs leading-5 text-neutral-600"
             />
-            <div class="flex items-center gap-1.5 text-xs text-gray-400">
-              <Sparkles class="size-5 animate-pulse text-violet-400" />
+            <div
+              class="flex items-center gap-1.5 text-xs text-muted-foreground"
+            >
+              <Sparkles class="size-5 animate-pulse text-primary-400" />
               <span>{{ pendingStatus }}</span>
             </div>
           </div>
@@ -199,13 +205,13 @@ const openAiSetting = () => {
           v-model="prompt"
           placeholder="输入问题…"
           autocomplete="off"
-          class="h-9 min-w-0 flex-1 rounded-lg bg-gray-50 px-3 text-sm text-gray-800 outline-none placeholder:text-gray-400 focus:shadow-[inset_0_0_0_1px_#ddd6fe]"
+          class="h-9 min-w-0 flex-1 rounded-lg bg-surface-50 px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:shadow-[inset_0_0_0_1px_#ddd6fe]"
           @keydown="onKeydown"
         />
         <button
-          class="size-9 shrink-0 grid place-items-center rounded-lg text-white enabled:hover:bg-purple-400 disabled:cursor-default disabled:opacity-50"
+          class="size-9 shrink-0 grid place-items-center rounded-lg text-white enabled:hover:bg-primary-400 disabled:cursor-default disabled:opacity-50"
           :class="
-            busy ? 'bg-gray-900 enabled:hover:bg-gray-700' : 'bg-purple-400'
+            busy ? 'bg-gray-900 enabled:hover:bg-gray-700' : 'bg-primary-400'
           "
           :disabled="!busy && !prompt.trim()"
           :title="busy ? '停止生成' : '发送'"

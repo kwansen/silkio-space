@@ -156,36 +156,36 @@ onKeyStroke("Enter", () => {
   <div>
     <!-- 头部：与其他四个视图一致的 h-16 + 紫色分隔线，右侧清空按钮 size-8 -->
     <div
-      class="h-16 shrink-0 flex items-center px-5 gap-4 border-b border-purple-300"
+      class="h-16 shrink-0 flex items-center px-5 gap-4 border-b border-primary-400"
     >
       <span class="flex-1 text-sm font-medium">回收站</span>
-      <span class="text-xs text-neutral-400"> {{ items.length }} 项 </span>
+      <span class="text-xs text-muted-foreground"> {{ items.length }} 项 </span>
       <button
         v-if="!isEmpty"
         title="清空回收站"
-        class="size-8 grid place-items-center rounded-md cursor-pointer text-gray-500 hover:text-red-600 hover:bg-red-50"
+        class="size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:text-red-600 hover:bg-red-50"
         @click="showPurgeConfirm = true"
       >
         <Broom class="size-5" />
       </button>
     </div>
-    <EmptyHint v-if="!loading && isEmpty" class="h-16 border-b border-gray-100">
+    <EmptyHint v-if="!loading && isEmpty" class="h-16 border-b border-border">
       空空如也
     </EmptyHint>
     <template v-else>
       <div
         v-for="item in items"
         :key="item.kind + item.id"
-        class="h-16 cursor-default grid grid-cols-[4rem_1fr_auto] border-t border-gray-100 select-none relative group"
+        class="h-16 cursor-default grid grid-cols-[4rem_1fr_auto] border-t border-border select-none relative group"
       >
         <div class="w-full h-full grid place-items-center">
-          <div class="h-7 w-7 bg-gray-50 rounded-md grid place-items-center">
-            <component :is="item.icon" class="size-5 text-gray-400" />
+          <div class="h-7 w-7 bg-surface-50 rounded-md grid place-items-center">
+            <component :is="item.icon" class="size-5 text-muted-foreground" />
           </div>
         </div>
         <div class="w-full flex flex-col justify-center min-w-0">
           <div class="truncate">{{ item.name }}</div>
-          <div class="truncate text-xs text-neutral-400">
+          <div class="truncate text-xs text-muted-foreground">
             {{ dtf.format(new Date(item.deletedAt)) }} 删除
           </div>
         </div>
@@ -194,14 +194,14 @@ onKeyStroke("Enter", () => {
           class="pr-5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
         >
           <button
-            class="size-8 grid place-items-center rounded-md text-gray-500 hover:bg-gray-100 cursor-pointer"
+            class="size-8 grid place-items-center rounded-md text-neutral-500 hover:bg-surface-100 cursor-pointer"
             title="恢复"
             @click="restoreItem(item)"
           >
             <Undo class="size-5" />
           </button>
           <button
-            class="size-8 grid place-items-center rounded-md text-gray-500 hover:bg-red-100 hover:text-red-600 cursor-pointer"
+            class="size-8 grid place-items-center rounded-md text-neutral-500 hover:bg-red-100 hover:text-red-600 cursor-pointer"
             title="彻底删除"
             @click="pendingPurgeItem = item"
           >
@@ -221,12 +221,12 @@ onKeyStroke("Enter", () => {
         autofocus
       >
         <div class="text-sm font-medium">彻底删除</div>
-        <div class="mt-2 text-xs text-neutral-400">
+        <div class="mt-2 text-xs text-muted-foreground">
           将彻底删除「{{ pendingPurgeItem.name }}」，此操作不可恢复。
         </div>
         <div class="mt-6 flex justify-end gap-2">
           <button
-            class="h-9 bg-gray-100 px-4 rounded-md cursor-pointer"
+            class="h-9 bg-surface-100 px-4 rounded-md cursor-pointer"
             @click="pendingPurgeItem = null"
           >
             取消
@@ -251,12 +251,12 @@ onKeyStroke("Enter", () => {
         autofocus
       >
         <div class="text-sm font-medium">清空回收站</div>
-        <div class="mt-2 text-xs text-neutral-400">
+        <div class="mt-2 text-xs text-muted-foreground">
           将彻底删除全部 {{ items.length }} 项，此操作不可恢复。
         </div>
         <div class="mt-6 flex justify-end gap-2">
           <button
-            class="h-9 bg-gray-100 px-4 rounded-md cursor-pointer"
+            class="h-9 bg-surface-100 px-4 rounded-md cursor-pointer"
             @click="showPurgeConfirm = false"
           >
             取消

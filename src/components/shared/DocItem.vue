@@ -77,7 +77,7 @@ const list: ListItem[] = [
       store.setOpenId(props.itemKey);
       openedKey.value = "";
     },
-    class: "hover:bg-gray-100",
+    class: "hover:bg-surface-100",
   },
   {
     icon: Delete,
@@ -92,12 +92,12 @@ const list: ListItem[] = [
 
 const getClass = () => {
   if (props.active) {
-    return "bg-purple-50";
+    return "bg-primary-50";
   } else if (
     hoverKey.value === props.itemKey ||
     openedKey.value === props.itemKey
   ) {
-    return "bg-gray-100";
+    return "bg-surface-100";
   } else {
     return "";
   }
@@ -105,7 +105,7 @@ const getClass = () => {
 </script>
 <template>
   <div
-    class="h-16 cursor-pointer grid grid-cols-[4rem_1fr_auto] border-t border-gray-100 select-none relative group"
+    class="h-16 cursor-pointer grid grid-cols-[4rem_1fr_auto] border-t border-border select-none relative group"
     :class="getClass()"
     @mouseenter="hover(itemKey)"
     @mouseleave="unHover"
@@ -113,15 +113,15 @@ const getClass = () => {
   >
     <!-- 图标 -->
     <div class="w-full h-full grid place-items-center">
-      <div class="h-7 w-7 bg-gray-50 rounded-md grid place-items-center">
-        <component :is="icon" class="size-5 text-gray-400" />
+      <div class="h-7 w-7 bg-surface-50 rounded-md grid place-items-center">
+        <component :is="icon" class="size-5 text-muted-foreground" />
       </div>
     </div>
 
     <!-- 标题与内容 -->
     <div class="w-full flex flex-col justify-center min-w-0">
       <div class="truncate">{{ title }}</div>
-      <div class="truncate text-xs text-neutral-400">
+      <div class="truncate text-xs text-muted-foreground">
         {{ content }}
       </div>
     </div>
@@ -129,7 +129,7 @@ const getClass = () => {
     <!-- 数据：悬浮出现"更多"按钮时隐藏，避免文字被按钮底色遮挡 -->
     <div
       v-if="meta"
-      class="whitespace-nowrap px-4 text-right text-xs text-neutral-400 flex items-center transition-opacity"
+      class="whitespace-nowrap px-4 text-right text-xs text-muted-foreground flex items-center transition-opacity"
       :class="hoverKey === itemKey || openedKey === itemKey ? 'opacity-0' : ''"
     >
       {{ meta }}
@@ -138,13 +138,15 @@ const getClass = () => {
          More 按钮经 pr-4 落在 item 内容轴上，与头部添加按钮近似同轴 -->
     <div
       v-if="hoverKey === itemKey || openedKey === itemKey"
-      :class="active ? 'bg-purple-50' : 'bg-gray-100'"
+      :class="active ? 'bg-primary-50' : 'bg-surface-100'"
       class="h-full aspect-square absolute top-0 right-0 flex items-center justify-end pr-4"
     >
       <div
         ref="target"
         class="size-8 grid place-items-center rounded-md relative"
-        :class="openedKey === itemKey ? 'bg-gray-200' : 'hover:bg-gray-200'"
+        :class="
+          openedKey === itemKey ? 'bg-surface-200' : 'hover:bg-surface-200'
+        "
         @click.stop="handleClickBtn"
       >
         <More class="size-5" />

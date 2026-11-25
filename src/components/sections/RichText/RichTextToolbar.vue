@@ -388,7 +388,7 @@ const flatSet = computed(
 <template>
   <div
     ref="containerRef"
-    class="w-full h-11 px-1.5 bg-gray-100 flex items-center gap-2 overflow-hidden"
+    class="w-full h-11 px-1.5 bg-surface-100 flex items-center gap-2 overflow-hidden"
   >
     <RSToolbarBtn :b="undo" />
     <RSToolbarBtn :b="redo" />

@@ -23,20 +23,22 @@ const copy = async () => {
 </script>
 
 <template>
-  <NodeViewWrapper class="bg-gray-100 rounded-md overflow-hidden my-[0.8rem]">
+  <NodeViewWrapper
+    class="bg-surface-100 rounded-md overflow-hidden my-[0.8rem]"
+  >
     <div class="h-9 cursor-default flex items-center justify-end px-3">
       <button
         @click="copy"
         type="button"
         :disabled="success"
         class="size-8 grid place-items-center rounded-md transition-colors duration-150 cursor-pointer disabled:cursor-default"
-        :class="success ? '' : 'hover:bg-gray-200 active:bg-gray-300'"
+        :class="success ? '' : 'hover:bg-surface-200 active:bg-surface-200'"
       >
         <CheckCircle class="size-5 text-green-500" v-if="success" />
-        <Copy class="size-5 text-gray-500" v-else />
+        <Copy class="size-5 text-neutral-500" v-else />
       </button>
     </div>
-    <ScrollArea class="text-sm bg-gray-50">
+    <ScrollArea class="text-sm bg-surface-50">
       <pre
         class="p-4"
       ><code><NodeViewContent class="whitespace-pre!" /></code></pre>

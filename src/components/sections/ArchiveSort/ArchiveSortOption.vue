@@ -21,19 +21,19 @@ const handleClick = (option: ArchiveSortOption) => {
 
 <template>
   <div
-    class="flex items-center h-16 px-5 gap-4 border-b border-purple-300 sticky top-0 z-10 bg-white"
+    class="flex items-center h-16 px-5 gap-4 border-b border-primary-400 sticky top-0 z-10 bg-white"
   >
     <div
       v-for="i in list"
       class="select-none relative cursor-pointer"
       @click="handleClick(i.key)"
     >
-      <span :class="i.key === sort ? 'text-purple-400' : ''">
+      <span :class="i.key === sort ? 'text-primary-400' : ''">
         {{ i.show }}
       </span>
       <div
         class="absolute top-full w-full h-1 rounded-full"
-        :class="i.key === sort ? 'bg-purple-50' : ''"
+        :class="i.key === sort ? 'bg-primary-50' : ''"
       />
     </div>
 
@@ -42,7 +42,7 @@ const handleClick = (option: ArchiveSortOption) => {
       ref="target"
       id="addArchiveBtn"
       @click="setShow(true)"
-      class="size-8 cursor-pointer grid place-items-center rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+      class="size-8 cursor-pointer grid place-items-center rounded-md text-neutral-500 hover:text-foreground hover:bg-surface-100"
     >
       <Plus class="size-5" />
     </div>

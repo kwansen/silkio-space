@@ -8,9 +8,9 @@ const props = defineProps(nodeViewProps);
   <NodeViewWrapper>
     <div
       class="my-[0.8rem] py-[1.6rem]"
-      :class="props.selected ? 'bg-purple-50  ' : ''"
+      :class="props.selected ? 'bg-primary-50  ' : ''"
     >
-      <hr class="border-t border-neutral-200" />
+      <hr class="border-t border-border-strong" />
     </div>
   </NodeViewWrapper>
 </template>

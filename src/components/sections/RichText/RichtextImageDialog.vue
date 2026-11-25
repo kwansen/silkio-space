@@ -24,14 +24,14 @@ const isOnline = ref(false);
           本地图片
           <div
             class="h-1 rounded-full"
-            :class="isOnline ? '' : 'bg-purple-50'"
+            :class="isOnline ? '' : 'bg-primary-50'"
           ></div>
         </div>
         <div class="cursor-pointer" @click="isOnline = true">
           在线图片
           <div
             class="h-1 rounded-full"
-            :class="isOnline ? 'bg-purple-50' : ''"
+            :class="isOnline ? 'bg-primary-50' : ''"
           ></div>
         </div>
       </div>

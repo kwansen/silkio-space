@@ -22,32 +22,32 @@ const emit = defineEmits<{
 <template>
   <div
     class="flex items-center cursor-pointer gap-1.5 h-8 px-2.5 mb-0.5 relative rounded-md text-sm group"
-    :class="active ? 'bg-purple-50' : hovered ? 'bg-gray-100' : ''"
+    :class="active ? 'bg-primary-50' : hovered ? 'bg-surface-100' : ''"
     @click="emit('open')"
   >
     <Mindmap
       v-if="entry.doc_type === 'mindMap'"
       class="size-5 shrink-0"
-      :class="active ? 'text-purple-400' : 'text-gray-400'"
+      :class="active ? 'text-primary-400' : 'text-muted-foreground'"
     />
     <Flowchart
       v-else-if="entry.doc_type === 'flowChart'"
       class="size-5 shrink-0"
-      :class="active ? 'text-purple-400' : 'text-gray-400'"
+      :class="active ? 'text-primary-400' : 'text-muted-foreground'"
     />
     <Doc
       v-else
       class="size-5 shrink-0"
-      :class="active ? 'text-purple-400' : 'text-gray-400'"
+      :class="active ? 'text-primary-400' : 'text-muted-foreground'"
     />
     <span
       class="flex-1 min-w-0 truncate"
-      :class="active ? 'text-purple-900' : 'text-gray-700'"
+      :class="active ? 'text-primary-700' : 'text-foreground'"
     >
       {{ entry.title || "未命名标题" }}
     </span>
     <button
-      class="size-5 shrink-0 grid place-items-center rounded-md cursor-pointer text-gray-400 hover:bg-red-50 hover:text-red-500 transition-opacity"
+      class="size-5 shrink-0 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-red-50 hover:text-red-500 transition-opacity"
       :class="hovered ? 'opacity-100' : 'opacity-0 pointer-events-none'"
       title="移出归档"
       @click.stop="emit('remove')"
