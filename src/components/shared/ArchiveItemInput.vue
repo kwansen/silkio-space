@@ -76,7 +76,7 @@ onClickOutside(box, () => {
       <Check class="size-5" />
     </button>
     <div
-      class="size-8 cursor-pointer rounded-md grid place-items-center text-neutral-500 hover:bg-red-50 hover:text-red-500"
+      class="size-8 cursor-pointer rounded-md grid place-items-center text-muted-foreground hover:bg-red-50 hover:text-red-500"
       @click="close"
     >
       <Close class="size-5" />

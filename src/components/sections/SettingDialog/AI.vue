@@ -37,7 +37,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
         :class="
           ready
             ? 'bg-emerald-50 text-emerald-600'
-            : 'bg-surface-200 text-neutral-500'
+            : 'bg-surface-200 text-muted-foreground'
         "
       >
         {{ ready ? "已配置" : "未配置" }}
@@ -45,7 +45,9 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-neutral-500">接口格式</label>
+      <label class="w-20 shrink-0 text-sm text-muted-foreground"
+        >接口格式</label
+      >
       <div ref="formatRef" class="relative flex-1">
         <button
           type="button"
@@ -82,7 +84,9 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-neutral-500">接口地址</label>
+      <label class="w-20 shrink-0 text-sm text-muted-foreground"
+        >接口地址</label
+      >
       <input
         v-model="config.baseURL"
         :placeholder="
@@ -95,7 +99,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-neutral-500">API Key</label>
+      <label class="w-20 shrink-0 text-sm text-muted-foreground">API Key</label>
       <input
         v-model="config.apiKey"
         type="password"
@@ -105,7 +109,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
     </div>
 
     <div class="flex items-center">
-      <label class="w-20 shrink-0 text-sm text-neutral-500">模型名</label>
+      <label class="w-20 shrink-0 text-sm text-muted-foreground">模型名</label>
       <input
         v-model="config.model"
         placeholder="如 deepseek-flash"

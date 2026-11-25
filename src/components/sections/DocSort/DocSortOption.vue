@@ -102,7 +102,7 @@ const handleClickBtn = () => {
     <div class="flex-1"></div>
     <div
       ref="target"
-      class="size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:text-foreground"
+      class="size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:text-foreground"
       :class="show ? 'bg-surface-100' : 'hover:bg-surface-100'"
       @click="handleClickBtn"
     >

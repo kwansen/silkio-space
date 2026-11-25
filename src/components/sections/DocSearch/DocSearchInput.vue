@@ -29,7 +29,7 @@ watch(
 <template>
   <div class="flex h-16">
     <div class="size-16 grid place-items-center">
-      <Search class="size-5 text-neutral-500" />
+      <Search class="size-5 text-muted-foreground" />
     </div>
     <input
       ref="inputRef"

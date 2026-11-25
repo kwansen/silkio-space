@@ -59,7 +59,9 @@ const options: {
         <component
           :is="tab === option.key ? option.activeIcon : option.icon"
           class="size-5"
-          :class="tab === option.key ? 'text-primary-400' : 'text-neutral-500'"
+          :class="
+            tab === option.key ? 'text-primary-400' : 'text-muted-foreground'
+          "
         />
         <div
           class="hidden bg-white text-xs shadow-xs px-4 py-1 rounded-md group-hover:block absolute left-10 top-1/2 -translate-y-1/2 z-100 whitespace-nowrap"

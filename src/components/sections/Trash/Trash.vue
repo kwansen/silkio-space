@@ -163,7 +163,7 @@ onKeyStroke("Enter", () => {
       <button
         v-if="!isEmpty"
         title="清空回收站"
-        class="size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:text-red-600 hover:bg-red-50"
+        class="size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:text-red-600 hover:bg-red-50"
         @click="showPurgeConfirm = true"
       >
         <Broom class="size-5" />
@@ -194,14 +194,14 @@ onKeyStroke("Enter", () => {
           class="pr-5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
         >
           <button
-            class="size-8 grid place-items-center rounded-md text-neutral-500 hover:bg-surface-100 cursor-pointer"
+            class="size-8 grid place-items-center rounded-md text-muted-foreground hover:bg-surface-100 cursor-pointer"
             title="恢复"
             @click="restoreItem(item)"
           >
             <Undo class="size-5" />
           </button>
           <button
-            class="size-8 grid place-items-center rounded-md text-neutral-500 hover:bg-red-100 hover:text-red-600 cursor-pointer"
+            class="size-8 grid place-items-center rounded-md text-muted-foreground hover:bg-red-100 hover:text-red-600 cursor-pointer"
             title="彻底删除"
             @click="pendingPurgeItem = item"
           >

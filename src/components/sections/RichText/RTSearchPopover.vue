@@ -26,7 +26,7 @@ const show = ref(false);
     ref="traget"
     @click="show = !show"
     :class="show ? 'bg-surface-200' : 'hover:bg-surface-200'"
-    class="size-8 rounded-md mx-1 grid place-items-center cursor-pointer select-none text-neutral-500 hover:text-foreground"
+    class="size-8 rounded-md mx-1 grid place-items-center cursor-pointer select-none text-muted-foreground hover:text-foreground"
   >
     <Search class="size-5" />
   </div>

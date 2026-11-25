@@ -113,20 +113,20 @@ watch(
 // 工具栏统一样式：动作按钮点击立即执行用 pointer；菜单触发器主交互是
 // 点击展开面板，用 default 光标，避免 pointer 承诺「点击即执行」
 const btnClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 const triggerClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 // 形状菜单：大图标网格（每行 4 个自动换行），无文字标签，悬停/原始 tooltip 提示名称
 const shapesMenuClass =
   "absolute top-[calc(100%+10px)] left-0 z-10 grid grid-cols-4 gap-1 w-60 p-1.5 bg-white rounded-xl shadow-md ring-1 ring-border before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2";
 const shapeItemClass =
-  "w-14 h-14 grid place-items-center gap-1 rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-primary-400 transition-colors";
+  "w-14 h-14 grid place-items-center gap-1 rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-primary-400 transition-colors";
 </script>
 
 <template>
   <!-- 顶部悬浮工具条 -->
   <div
-    class="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-1.5 h-11 bg-white rounded-xl shadow-md ring-1 ring-border text-neutral-600"
+    class="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-1.5 h-11 bg-white rounded-xl shadow-md ring-1 ring-border text-foreground-700"
   >
     <!-- 历史 -->
     <button
@@ -224,7 +224,7 @@ const shapeItemClass =
         <ZoomOut class="size-5" />
       </button>
       <button
-        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors"
+        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors"
         :class="openMenu === 'zoom' ? 'bg-surface-100 text-foreground' : ''"
         title="缩放"
         @click="toggleMenu('zoom')"

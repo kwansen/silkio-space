@@ -165,11 +165,11 @@ onUnmounted(() => {
             {{ d.plain_text?.trim() || "暂无内容" }}
           </div>
         </div>
-        <div class="text-neutral-300 text-xs">Ctrl + {{ index + 1 }}</div>
+        <div class="text-muted-foreground text-xs">Ctrl + {{ index + 1 }}</div>
       </div>
       <div
         v-if="docsThisPage.length > 0"
-        class="h-16 border-t border-border flex items-center gap-4 px-4 text-xs text-neutral-300"
+        class="h-16 border-t border-border flex items-center gap-4 px-4 text-xs text-muted-foreground"
       >
         <span>↑↓ 选择</span>
         <span>↵ 打开</span>

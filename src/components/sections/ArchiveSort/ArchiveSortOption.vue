@@ -42,7 +42,7 @@ const handleClick = (option: ArchiveSortOption) => {
       ref="target"
       id="addArchiveBtn"
       @click="setShow(true)"
-      class="size-8 cursor-pointer grid place-items-center rounded-md text-neutral-500 hover:text-foreground hover:bg-surface-100"
+      class="size-8 cursor-pointer grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-surface-100"
     >
       <Plus class="size-5" />
     </div>

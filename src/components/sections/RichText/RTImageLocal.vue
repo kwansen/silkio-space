@@ -110,7 +110,7 @@ onKeyStroke("Enter", () => {
     <div
       v-if="previewUrl"
       @click="previewUrl = ''"
-      class="absolute size-5 grid place-items-center bg-surface-200 rounded-md cursor-pointer text-neutral-600 hover:bg-red-50 hover:text-red-500 top-0 right-0 translate-x-1/2 -translate-y-1/2"
+      class="absolute size-5 grid place-items-center bg-surface-200 rounded-md cursor-pointer text-foreground-700 hover:bg-red-50 hover:text-red-500 top-0 right-0 translate-x-1/2 -translate-y-1/2"
     >
       <Close class="size-5" />
     </div>

@@ -158,7 +158,7 @@ const btnList: SelfBtn[] = [
 <template>
   <div
     ref="rootRef"
-    class="absolute left-1/2 -translate-x-1/2 w-fit flex items-center gap-2.5 p-1.5 bg-white rounded-lg shadow-md ring ring-border text-neutral-500"
+    class="absolute left-1/2 -translate-x-1/2 w-fit flex items-center gap-2.5 p-1.5 bg-white rounded-lg shadow-md ring ring-border text-muted-foreground"
     :style="{ top: `${y}px` }"
   >
     <div

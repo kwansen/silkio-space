@@ -101,9 +101,9 @@ onClickOutside(zoomMenuRef, closeMenu);
 // 工具栏统一样式：动作按钮点击立即执行用 pointer；菜单触发器主交互是
 // 点击展开面板，用 default 光标，避免 pointer 承诺「点击即执行」
 const btnClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 const triggerClass =
-  "size-8 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
+  "size-8 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none";
 const tileClass =
   "w-16 flex flex-col items-center gap-1 py-2 rounded-md cursor-pointer transition-colors";
 // 方向/连线选项面板：图标磁贴竖排（参照 .examples/mindmap）
@@ -156,7 +156,7 @@ const optionMenuClass =
             tileClass,
             d.value === direction
               ? 'bg-primary-50 text-primary-400'
-              : 'text-neutral-500 hover:bg-surface-100 hover:text-foreground',
+              : 'text-muted-foreground hover:bg-surface-100 hover:text-foreground',
           ]"
           :title="d.label"
           @click="
@@ -189,7 +189,7 @@ const optionMenuClass =
             tileClass,
             e.value === edgeShape
               ? 'bg-primary-50 text-primary-400'
-              : 'text-neutral-500 hover:bg-surface-100 hover:text-foreground',
+              : 'text-muted-foreground hover:bg-surface-100 hover:text-foreground',
           ]"
           :title="e.label"
           @click="
@@ -231,7 +231,7 @@ const optionMenuClass =
         <ZoomOut class="size-5" />
       </button>
       <button
-        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-neutral-500 hover:bg-surface-100 hover:text-foreground transition-colors"
+        class="h-7 px-1 flex items-center justify-center rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground transition-colors"
         :class="openMenu === 'zoom' ? 'bg-surface-100 text-foreground' : ''"
         title="缩放"
         @click="toggleMenu('zoom')"

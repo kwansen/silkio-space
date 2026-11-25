@@ -392,7 +392,7 @@ const flatSet = computed(
   >
     <RSToolbarBtn :b="undo" />
     <RSToolbarBtn :b="redo" />
-    <div class="h-1/3 border-x text-neutral-300 shrink-0"></div>
+    <div class="h-1/3 border-x text-muted-foreground shrink-0"></div>
 
     <!-- 文字 -->
     <div v-if="flatSet.has('text')" class="flex items-center gap-2 shrink-0">
@@ -406,7 +406,7 @@ const flatSet = computed(
     </div>
     <RSToolbarDropdown v-else :icon="LetterT" :buttons="headingBtns" />
 
-    <div class="h-1/3 border-x text-neutral-300 shrink-0"></div>
+    <div class="h-1/3 border-x text-muted-foreground shrink-0"></div>
 
     <!-- 列表 -->
     <div v-if="flatSet.has('list')" class="flex items-center gap-2 shrink-0">
@@ -420,7 +420,7 @@ const flatSet = computed(
     </div>
     <RSToolbarDropdown v-else :icon="AlignJustify" :buttons="alignBtns" />
 
-    <div class="h-1/3 border-x text-neutral-300 shrink-0"></div>
+    <div class="h-1/3 border-x text-muted-foreground shrink-0"></div>
 
     <!-- 插入 -->
     <div v-if="flatSet.has('insert')" class="flex items-center gap-2 shrink-0">
@@ -428,7 +428,7 @@ const flatSet = computed(
     </div>
     <RSToolbarDropdown v-else :icon="Table" :buttons="insertBtns" />
 
-    <div class="h-1/3 border-x text-neutral-300 shrink-0"></div>
+    <div class="h-1/3 border-x text-muted-foreground shrink-0"></div>
     <RTSearchPopover :editor="editor" />
   </div>
 </template>

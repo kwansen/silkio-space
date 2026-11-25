@@ -82,7 +82,7 @@ onBeforeUnmount(() => {
       v-if="hover"
       ref="floating"
       :style="floatingStyles"
-      class="z-50 p-0.5 select-none flex items-center gap-2 cursor-default bg-white shadow-md rounded-md text-neutral-800 whitespace-nowrap"
+      class="z-50 p-0.5 select-none flex items-center gap-2 cursor-default bg-white shadow-md rounded-md text-foreground whitespace-nowrap"
       @mouseenter="mouseenter"
       @mouseleave="mouseleave"
     >

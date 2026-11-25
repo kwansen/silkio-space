@@ -71,7 +71,7 @@ onKeyStroke("Enter", () => {
       <Check class="size-5" />
     </button>
     <div
-      class="size-8 cursor-pointer grid place-items-center rounded-md text-neutral-500 hover:bg-red-50 hover:text-red-500"
+      class="size-8 cursor-pointer grid place-items-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-500"
       @click="setShow(false)"
     >
       <Close class="size-5" />

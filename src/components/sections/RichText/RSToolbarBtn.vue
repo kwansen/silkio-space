@@ -27,8 +27,8 @@ defineProps<Prop>();
       b.active()
         ? 'bg-primary-50 text-primary-400'
         : b.disabled()
-          ? 'text-neutral-500'
-          : 'text-neutral-500 hover:text-foreground',
+          ? 'text-muted-foreground'
+          : 'text-muted-foreground hover:text-foreground',
       !b.active() && !b.disabled() ? 'hover:bg-surface-200' : '',
       b.disabled() ? 'opacity-30' : 'cursor-pointer',
     ]"

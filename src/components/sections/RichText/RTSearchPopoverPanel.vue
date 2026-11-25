@@ -83,7 +83,7 @@ onUnmounted(() => {
           <div class="text-sm font-medium text-foreground">搜索与替换</div>
           <div
             @click="emit('close')"
-            class="grid place-items-center size-6 rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-neutral-600"
+            class="grid place-items-center size-6 rounded-md cursor-pointer text-muted-foreground hover:bg-surface-100 hover:text-foreground-700"
           >
             <Close class="size-4" />
           </div>
@@ -105,7 +105,7 @@ onUnmounted(() => {
             :class="
               item.state()
                 ? 'bg-primary-50 text-primary-400'
-                : 'text-muted-foreground hover:bg-surface-200 hover:text-neutral-600'
+                : 'text-muted-foreground hover:bg-surface-200 hover:text-foreground-700'
             "
           >
             <component :is="item.icon" class="size-4" />
@@ -136,13 +136,13 @@ onUnmounted(() => {
           </button>
           <div class="flex-1"></div>
           <button
-            class="size-8 grid place-items-center rounded-md text-neutral-500 cursor-pointer hover:bg-surface-100 hover:text-foreground"
+            class="size-8 grid place-items-center rounded-md text-muted-foreground cursor-pointer hover:bg-surface-100 hover:text-foreground"
             @click="editor?.commands.goToPreviousResult()"
           >
             <ChevronUp class="size-5" />
           </button>
           <button
-            class="size-8 grid place-items-center rounded-md text-neutral-500 cursor-pointer hover:bg-surface-100 hover:text-foreground"
+            class="size-8 grid place-items-center rounded-md text-muted-foreground cursor-pointer hover:bg-surface-100 hover:text-foreground"
             @click="editor?.commands.goToNextResult()"
           >
             <ChevronDown class="size-5" />

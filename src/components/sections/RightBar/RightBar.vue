@@ -74,7 +74,7 @@ const openAiSetting = () => {
         <div class="flex-1"></div>
         <button
           title="清空"
-          class="text-xs text-muted-foreground enabled:hover:text-neutral-600 cursor-pointer disabled:cursor-default disabled:opacity-50"
+          class="text-xs text-muted-foreground enabled:hover:text-foreground-700 cursor-pointer disabled:cursor-default disabled:opacity-50"
           :disabled="busy || !messages.length"
           @click="clear"
         >
@@ -136,7 +136,7 @@ const openAiSetting = () => {
               <AIMarkdown
                 v-if="m.text"
                 :value="m.text"
-                class="text-xs leading-5 text-neutral-600"
+                class="text-xs leading-5 text-foreground-700"
               />
               <!-- 执行反馈链（参照 .examples AISidebar）：AI 改图指令逐步应用的结果 -->
               <div v-if="m.steps?.length" class="flex flex-col gap-1">
@@ -149,14 +149,14 @@ const openAiSetting = () => {
                     :class="
                       s.status === 'applied'
                         ? 'text-emerald-500'
-                        : 'text-neutral-300'
+                        : 'text-muted-foreground'
                     "
                     >{{ s.status === "applied" ? "✓" : "–" }}</span
                   >
                   <span
                     :class="
                       s.status === 'applied'
-                        ? 'text-neutral-600'
+                        ? 'text-foreground-700'
                         : 'text-muted-foreground'
                     "
                     >{{ s.label }}</span
@@ -187,7 +187,7 @@ const openAiSetting = () => {
             <AIMarkdown
               v-if="pending.content && !isOpsStream(pending.content)"
               :value="pending.content"
-              class="text-xs leading-5 text-neutral-600"
+              class="text-xs leading-5 text-foreground-700"
             />
             <div
               class="flex items-center gap-1.5 text-xs text-muted-foreground"
@@ -210,9 +210,7 @@ const openAiSetting = () => {
         />
         <button
           class="size-9 shrink-0 grid place-items-center rounded-lg text-white enabled:hover:bg-primary-400 disabled:cursor-default disabled:opacity-50"
-          :class="
-            busy ? 'bg-gray-900 enabled:hover:bg-gray-700' : 'bg-primary-400'
-          "
+          :class="busy ? 'bg-black enabled:hover:opacity-50' : 'bg-primary-400'"
           :disabled="!busy && !prompt.trim()"
           :title="busy ? '停止生成' : '发送'"
           @click="busy ? stop() : send()"

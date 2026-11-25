@@ -164,7 +164,7 @@ const handleClickBtn = () => {
     <span class="flex-1 min-w-0 truncate">{{ name }}</span>
     <div
       ref="target"
-      class="size-8 shrink-0 grid place-items-center rounded-md cursor-pointer text-neutral-500 hover:text-foreground"
+      class="size-8 shrink-0 grid place-items-center rounded-md cursor-pointer text-muted-foreground hover:text-foreground"
       :class="show ? 'bg-surface-100' : 'hover:bg-surface-100'"
       @click="handleClickBtn"
     >

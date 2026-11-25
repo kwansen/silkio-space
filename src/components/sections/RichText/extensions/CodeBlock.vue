@@ -35,7 +35,7 @@ const copy = async () => {
         :class="success ? '' : 'hover:bg-surface-200 active:bg-surface-200'"
       >
         <CheckCircle class="size-5 text-green-500" v-if="success" />
-        <Copy class="size-5 text-neutral-500" v-else />
+        <Copy class="size-5 text-muted-foreground" v-else />
       </button>
     </div>
     <ScrollArea class="text-sm bg-surface-50">

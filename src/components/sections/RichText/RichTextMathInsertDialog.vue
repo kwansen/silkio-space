@@ -66,7 +66,7 @@ onKeyStroke("Enter", () => {
         </button>
         <button
           :disabled="!latex"
-          class="h-9 bg-white px-4 rounded-md text-primary-400 border border-primary-400 cursor-pointer disabled: border-border-strong disabled:text-neutral-300 disabled:cursor-default"
+          class="h-9 bg-white px-4 rounded-md text-primary-400 border border-primary-400 cursor-pointer disabled: border-border-strong disabled:text-muted-foreground disabled:cursor-default"
           @click="handleClick(false)"
         >
           行内插入

@@ -20,16 +20,17 @@
 /* 全局文字色 token：改主题色只需改这里。
    text-foreground           正文（=700）
    text-muted-foreground     小字/辅助文字（=400）
-   text-foreground-300       占位符、禁用、极弱图标（=300）
-   text-foreground-500       图标默认色、label（=500）
    text-foreground-600       图标/文字 hover 态（=600）
    裸 CSS / canvas 传参：var(--color-foreground) 等 */
 @theme {
   --color-foreground: var(--color-neutral-700);
   --color-muted-foreground: var(--color-neutral-400);
-  --color-foreground-300: var(--color-neutral-300);
-  --color-foreground-500: var(--color-neutral-500);
-  --color-foreground-600: var(--color-neutral-600);
+}
+
+@theme {
+  --color-icon-300: var(--color-neutral-300);
+  --color-icon-500: var(--color-neutral-500);
+  --color-icon-700: var(--color-neutral-700);
 }
 
 /* 中性背景（gray 系）：背景只允许用 surface 三档

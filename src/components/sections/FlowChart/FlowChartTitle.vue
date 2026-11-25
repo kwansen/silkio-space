@@ -51,7 +51,7 @@ const onTitleKeydown = (e: KeyboardEvent) => {
     <input
       v-if="titleEditing"
       ref="titleInputRef"
-      class="w-36 bg-transparent outline-none text-sm text-foreground placeholder:text-neutral-300"
+      class="w-36 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground"
       v-model="titleDraft"
       placeholder="未命名标题"
       title="文档标题"
@@ -62,7 +62,7 @@ const onTitleKeydown = (e: KeyboardEvent) => {
     <template v-else>
       <span
         class="max-w-36 truncate text-sm"
-        :class="editorStore.title ? 'text-foreground' : 'text-neutral-300'"
+        :class="editorStore.title ? 'text-foreground' : 'text-muted-foreground'"
         :title="editorStore.title || '未命名标题'"
       >
         {{ editorStore.title || "未命名标题" }}

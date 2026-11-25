@@ -33,7 +33,7 @@ onClickOutside(
 <template>
   <div
     ref="target"
-    class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-neutral-500 hover:text-foreground cursor-pointer select-none"
+    class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-muted-foreground hover:text-foreground cursor-pointer select-none"
     :class="show ? 'bg-surface-200' : 'hover:bg-surface-200'"
     @click="show = !show"
   >
@@ -55,8 +55,8 @@ onClickOutside(
           b.active()
             ? 'bg-primary-50 text-primary-400'
             : b.disabled()
-              ? 'text-neutral-500'
-              : 'text-neutral-500 hover:text-foreground',
+              ? 'text-muted-foreground'
+              : 'text-muted-foreground hover:text-foreground',
           !b.active() && !b.disabled() ? 'hover:bg-surface-100' : '',
           b.disabled() ? 'opacity-30' : '',
         ]"

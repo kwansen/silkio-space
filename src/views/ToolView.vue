@@ -134,13 +134,13 @@ onUnmounted(() => {
       >
         <span class="flex items-center gap-1">
           <kbd
-            class="px-1 py-px rounded bg-surface-100 text-neutral-500 font-medium"
+            class="px-1 py-px rounded bg-surface-100 text-muted-foreground font-medium"
             >↑↓</kbd
           >切换
         </span>
         <span class="flex items-center gap-1">
           <kbd
-            class="px-1 py-px rounded bg-surface-100 text-neutral-500 font-medium"
+            class="px-1 py-px rounded bg-surface-100 text-muted-foreground font-medium"
             >Enter</kbd
           >创建
         </span>
