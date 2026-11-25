@@ -133,9 +133,7 @@ onMounted(async () => {
   // doc:changed：文档本体变化。归档模式下目录里的文档可能被删/改名，重拉目录
   stopOnDocChanged = await listen("doc:changed", async () => {
     if (archiveId.value) {
-      setDocEntries(
-        await fdSvc.getArchiveDocEntries({ id: archiveId.value }),
-      );
+      setDocEntries(await fdSvc.getArchiveDocEntries({ id: archiveId.value }));
     }
     await reconcileStale();
   });
@@ -143,9 +141,7 @@ onMounted(async () => {
   // archive:changed：归档本体或成员变化。归档模式下重拉目录与归档名
   stopOnArchiveChanged = await listen("archive:changed", async () => {
     if (archiveId.value) {
-      setDocEntries(
-        await fdSvc.getArchiveDocEntries({ id: archiveId.value }),
-      );
+      setDocEntries(await fdSvc.getArchiveDocEntries({ id: archiveId.value }));
       try {
         name.value = await fdSvc.getArchiveName({ id: archiveId.value });
       } catch (e) {
@@ -186,7 +182,7 @@ onUnmounted(() => {
     <div v-if="leftbarVisible" class="h-full">
       <LeftBar v-model="docEntries" />
     </div>
-    <div class="flex-1 min-w-[480px]">
+    <div class="flex-1 min-w-120">
       <div class="relative w-full h-full bg-white rounded-lg overflow-hidden">
         <!-- 富文本不按 key 重挂载：文档切换由上方 watch(key) 显式调用
              loadDoc 原地换内容，旧内容保持到新内容替换完成，避免白屏闪烁 -->

@@ -90,7 +90,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="w-[380px] px-6 py-6 select-none">
+  <div class="w-95 px-6 py-6 select-none">
     <div
       data-card
       class="bg-white rounded-xl overflow-hidden p-1.5 space-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.14)] ring-1 ring-black/5"
@@ -100,7 +100,7 @@ onUnmounted(() => {
         class="relative pl-4 pr-3 h-12 flex items-center gap-3 rounded-lg cursor-pointer transition-colors duration-100"
         :class="
           index === activeIndex
-            ? 'bg-purple-50 text-violet-700'
+            ? 'bg-purple-50 text-purple-400'
             : 'text-gray-700 hover:bg-gray-50'
         "
         @click="create(item)"
@@ -108,19 +108,19 @@ onUnmounted(() => {
         <!-- 激活项左侧紫色指示条 -->
         <span
           v-if="index === activeIndex"
-          class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-violet-500"
+          class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-purple-400"
         ></span>
         <component
           :is="item.icon"
           class="size-5 shrink-0 transition-colors duration-100"
-          :class="index === activeIndex ? 'text-violet-500' : 'text-gray-400'"
+          :class="index === activeIndex ? 'text-purple-400' : 'text-gray-400'"
         />
         <span class="flex-1 text-sm font-medium">{{ item.text }}</span>
         <span
           class="size-5 grid place-items-center rounded text-[11px] transition-colors duration-100"
           :class="
             index === activeIndex
-              ? 'bg-violet-500 text-white'
+              ? 'bg-purple-400 text-white'
               : 'bg-gray-100 text-neutral-400'
           "
         >

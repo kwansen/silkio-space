@@ -26,7 +26,7 @@ const indentOf = (level: number) =>
   <!-- 头部规格与 DocEntries 头部一致：pl-[18px] 使图标左缘落在左栏内容轴上
        （列表 px-2 + 条目 pl-2.5 = 18px），entry/toc 切换时头部不横跳 -->
   <div
-    class="h-11 shrink-0 flex items-center pl-[18px] pr-4 gap-1.5 border-b border-gray-100"
+    class="h-11 shrink-0 flex items-center pl-4.5 pr-4 gap-1.5 border-b border-gray-100"
   >
     <Doc class="size-5 shrink-0 text-gray-400" />
     <span class="flex-1 min-w-0 truncate">
@@ -40,7 +40,7 @@ const indentOf = (level: number) =>
       v-for="item in richtextStore.toc"
       class="block cursor-pointer rounded-md py-1 pr-2 truncate text-sm hover:bg-gray-100"
       :style="{ paddingLeft: indentOf(item.originalLevel) }"
-      :class="item.isActive ? 'bg-purple-50 text-purple-700' : ''"
+      :class="item.isActive ? 'bg-purple-50 text-purple-400' : ''"
     >
       {{ item.textContent }}
     </a>

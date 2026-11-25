@@ -68,7 +68,7 @@ const pickFormat = (value: "openai" | "anthropic") => {
             class="px-2.5 py-1.5 text-sm cursor-pointer"
             :class="
               f.value === config.format
-                ? 'bg-purple-50 text-violet-600'
+                ? 'bg-purple-50 text-purple-400'
                 : 'text-gray-700 hover:bg-gray-100'
             "
             @click="pickFormat(f.value)"

@@ -69,7 +69,7 @@ const openAiSetting = () => {
       <div
         class="h-11 shrink-0 flex items-center px-3 gap-1.5 border-b border-gray-50"
       >
-        <Sparkles class="size-5 text-violet-500" />
+        <Sparkles class="size-5 text-purple-400" />
         <div class="font-medium">AI 助手</div>
         <div class="flex-1"></div>
         <button
@@ -92,7 +92,7 @@ const openAiSetting = () => {
             与AI对话
             <template v-if="!ready">
               <br />尚未配置 AI 服务，点此<button
-                class="cursor-pointer text-violet-500 enabled:hover:text-violet-600"
+                class="cursor-pointer text-purple-400 enabled:hover:text-purple-400"
                 @click="openAiSetting"
               >
                 去配置
@@ -203,9 +203,9 @@ const openAiSetting = () => {
           @keydown="onKeydown"
         />
         <button
-          class="size-9 shrink-0 grid place-items-center rounded-lg text-white enabled:hover:bg-violet-600 disabled:cursor-default disabled:opacity-50"
+          class="size-9 shrink-0 grid place-items-center rounded-lg text-white enabled:hover:bg-purple-400 disabled:cursor-default disabled:opacity-50"
           :class="
-            busy ? 'bg-gray-900 enabled:hover:bg-gray-700' : 'bg-violet-500'
+            busy ? 'bg-gray-900 enabled:hover:bg-gray-700' : 'bg-purple-400'
           "
           :disabled="!busy && !prompt.trim()"
           :title="busy ? '停止生成' : '发送'"

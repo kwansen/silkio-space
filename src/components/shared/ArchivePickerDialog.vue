@@ -68,7 +68,7 @@ onKeyStroke("Enter", () => {
             >
               <CheckSquareFill
                 v-if="a.checked"
-                class="size-5 text-purple-700"
+                class="size-5 text-purple-400"
               />
               <Square v-else class="size-5" />
               <span>{{ a.name }}</span>
@@ -86,7 +86,7 @@ onKeyStroke("Enter", () => {
         </button>
         <button
           :disabled="!archives.some((a) => a.checked)"
-          class="h-9 bg-purple-500 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
+          class="h-9 bg-purple-400 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
           @click="handleClick"
         >
           确认

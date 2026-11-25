@@ -90,7 +90,7 @@ const handleClickBtn = () => {
       class="select-none relative cursor-pointer"
       @click="handleClick(i.key)"
     >
-      <span :class="i.key === sort ? 'text-purple-700' : ''">
+      <span :class="i.key === sort ? 'text-purple-400' : ''">
         {{ i.show }}
       </span>
       <div

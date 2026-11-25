@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
     :href="props.mark.attrs.href"
     target="_blank"
     rel="noopener noreferrer nofollow"
-    class="relative text-purple-700 cursor-pointer hover:underline"
+    class="relative text-purple-400 cursor-pointer hover:underline"
     @mouseenter="mouseenter"
     @mouseleave="mouseleave"
   >

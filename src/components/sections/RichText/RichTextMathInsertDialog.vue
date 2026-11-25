@@ -66,14 +66,14 @@ onKeyStroke("Enter", () => {
         </button>
         <button
           :disabled="!latex"
-          class="h-9 bg-white px-4 rounded-md text-purple-600 border border-purple-300 cursor-pointer disabled:border-gray-200 disabled:text-gray-300 disabled:cursor-default"
+          class="h-9 bg-white px-4 rounded-md text-purple-400 border border-purple-300 cursor-pointer disabled:border-gray-200 disabled:text-gray-300 disabled:cursor-default"
           @click="handleClick(false)"
         >
           行内插入
         </button>
         <button
           :disabled="!latex"
-          class="h-9 bg-purple-500 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
+          class="h-9 bg-purple-400 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
           @click="handleClick(true)"
         >
           块级插入

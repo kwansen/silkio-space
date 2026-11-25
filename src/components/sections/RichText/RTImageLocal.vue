@@ -125,7 +125,7 @@ onKeyStroke("Enter", () => {
     </button>
     <button
       :disabled="!previewUrl"
-      class="h-9 bg-purple-500 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
+      class="h-9 bg-purple-400 px-4 rounded-md text-white cursor-pointer disabled:bg-purple-50 disabled:cursor-default"
       @click="handleConfirm"
     >
       确认

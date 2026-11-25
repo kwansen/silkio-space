@@ -104,7 +104,7 @@ onUnmounted(() => {
             class="size-7 grid place-items-center rounded-md cursor-pointer"
             :class="
               item.state()
-                ? 'bg-purple-50 text-purple-600'
+                ? 'bg-purple-50 text-purple-400'
                 : 'text-gray-400 hover:bg-gray-200 hover:text-gray-600'
             "
           >
@@ -123,13 +123,13 @@ onUnmounted(() => {
         </div>
         <div class="flex items-center gap-2 pt-1">
           <button
-            class="h-8 px-3 bg-white rounded-md border border-purple-300 text-purple-600 text-xs cursor-pointer hover:bg-purple-50"
+            class="h-8 px-3 bg-white rounded-md border border-purple-300 text-purple-400 text-xs cursor-pointer hover:bg-purple-50"
             @click="editor?.commands.replace()"
           >
             替换
           </button>
           <button
-            class="h-8 px-3 bg-purple-500 rounded-md text-white text-xs cursor-pointer hover:bg-purple-400"
+            class="h-8 px-3 bg-purple-400 rounded-md text-white text-xs cursor-pointer hover:bg-purple-400"
             @click="editor?.commands.replaceAll()"
           >
             全部替换

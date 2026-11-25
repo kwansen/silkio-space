@@ -33,7 +33,7 @@ const pages = computed(() =>
       class="w-9 h-9 rounded-md cursor-pointer grid place-items-center"
       :class="[
         page === store.currentPage
-          ? 'font-medium text-violet-600'
+          ? 'font-medium text-purple-400'
           : 'hover:bg-gray-100',
       ]"
     >

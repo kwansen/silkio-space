@@ -59,7 +59,7 @@ const options: {
         <component
           :is="tab === option.key ? option.activeIcon : option.icon"
           class="size-5"
-          :class="tab === option.key ? 'text-purple-700' : 'text-gray-500'"
+          :class="tab === option.key ? 'text-purple-400' : 'text-gray-500'"
         />
         <div
           class="hidden bg-white text-xs shadow-xs px-4 py-1 rounded-md group-hover:block absolute left-10 top-1/2 -translate-y-1/2 z-100 whitespace-nowrap"

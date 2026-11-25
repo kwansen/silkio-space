@@ -45,7 +45,7 @@
 }
 
 .tiptap table .column-resize-handle {
-  background-color: var(--color-purple-700);
+  background-color: var(--color-purple-400);
   bottom: -2px;
   pointer-events: none;
   position: absolute;
