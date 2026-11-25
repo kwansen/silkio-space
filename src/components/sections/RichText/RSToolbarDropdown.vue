@@ -47,7 +47,7 @@ onClickOutside(
   <div
     ref="target"
     class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-icon-700 cursor-pointer select-none"
-    :class="show ? 'bg-surface-200' : 'hover:bg-surface-200'"
+    :class="show ? 'bg-surface-100' : 'hover:bg-surface-100'"
     @click="show = !show"
   >
     <component :is="activeBtn?.icon ?? icon" class="size-5" />

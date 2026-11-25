@@ -26,7 +26,7 @@ const stateClass = computed(() => {
   // 不可用样式
   if (b.disabled()) return "text-icon-700";
   // 正常样式
-  return "text-icon-700 hover:bg-surface-200";
+  return "text-icon-700 hover:bg-surface-100";
 });
 </script>
 <template>

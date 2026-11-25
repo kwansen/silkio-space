@@ -90,7 +90,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="w-95 px-6 py-6 select-none">
+  <div class="w-full h-full grid place-items-center select-none">
+    <div class="w-95 px-6 py-6">
     <div
       data-card
       class="bg-white rounded-xl overflow-hidden p-1.5 space-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.14)] ring-1 ring-black/5"
@@ -145,6 +146,7 @@ onUnmounted(() => {
           >创建
         </span>
         <span class="ml-auto">Esc 关闭</span>
+      </div>
       </div>
     </div>
   </div>

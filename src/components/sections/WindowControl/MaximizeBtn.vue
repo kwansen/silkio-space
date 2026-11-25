@@ -26,7 +26,7 @@ onMounted(async () => {
 
 <template>
   <div
-    class="h-full aspect-square grid place-items-center hover:bg-surface-100"
+    class="h-full aspect-square grid place-items-center hover:bg-surface-200"
     @click="handleClick"
   >
     <PixelAlign v-if="isMax"><UnMaximize class="text-black" /></PixelAlign>

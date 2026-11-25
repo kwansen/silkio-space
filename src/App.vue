@@ -56,7 +56,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="w-screen h-screen flex flex-col overflow-hidden">
+  <div
+    class="w-screen h-screen flex flex-col overflow-hidden bg-[rgb(244,244,244)]"
+  >
     <WindowControl
       v-if="label === 'main' || label === 'editor'"
       :label="label"
@@ -68,8 +70,6 @@ onUnmounted(() => {
       <ToolView v-else-if="label === 'tool'" />
     </div>
     <!-- 设置对话框：仅 main 窗口提供（editor 的 AI 面板不再有设置入口） -->
-    <SettingDialog
-      v-if="uiStore.showSettingDialog && label === 'main'"
-    />
+    <SettingDialog v-if="uiStore.showSettingDialog && label === 'main'" />
   </div>
 </template>

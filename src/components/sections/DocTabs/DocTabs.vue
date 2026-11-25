@@ -53,7 +53,7 @@ const options: {
       class="w-full aspect-square grid place-items-center cursor-pointer"
     >
       <div
-        class="size-8 rounded-md grid place-items-center hover:bg-surface-100 relative group"
+        class="size-8 rounded-md grid place-items-center hover:bg-surface-200 relative group"
         @click="setDocTab(option.key)"
       >
         <component

@@ -85,7 +85,7 @@ defineProps<Props>();
     <!-- 设置入口仅保留在 main 窗口；editor 窗口经 AI 面板齿轮触达 AI 配置 -->
     <div
       v-if="label === 'main'"
-      class="size-8 hover:bg-surface-100 grid place-items-center rounded-md"
+      class="size-8 hover:bg-surface-200 grid place-items-center rounded-md"
       @click="uiStore.setSettingDialogShow(true)"
     >
       <Setting class="size-5" />
