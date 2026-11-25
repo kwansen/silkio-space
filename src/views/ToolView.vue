@@ -100,7 +100,7 @@ onUnmounted(() => {
         class="relative pl-4 pr-3 h-12 flex items-center gap-3 rounded-lg cursor-pointer transition-colors duration-100"
         :class="
           index === activeIndex
-            ? 'bg-primary-50 text-primary-400'
+            ? 'bg-primary-50 text-primary-700'
             : 'text-foreground hover:bg-surface-50'
         "
         @click="create(item)"
@@ -114,7 +114,7 @@ onUnmounted(() => {
           :is="item.icon"
           class="size-5 shrink-0 transition-colors duration-100"
           :class="
-            index === activeIndex ? 'text-primary-400' : 'text-muted-foreground'
+            index === activeIndex ? 'text-primary-700' : 'text-muted-foreground'
           "
         />
         <span class="flex-1 text-sm font-medium">{{ item.text }}</span>

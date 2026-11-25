@@ -16,25 +16,31 @@ const pages = computed(() =>
 
 <template>
   <div
-    class="h-16 bg-white flex justify-center items-center gap-2 border-t border-border"
+    class="h-16 bg-white flex justify-center items-center gap-2 border-t border-border select-none"
   >
     <!-- 上一页 -->
     <div
       @click="prevPage"
-      class="w-9 h-9 rounded-md cursor-pointer grid place-items-center"
-      :class="[store.currentPage <= 1 ? 'opacity-40' : 'hover:bg-surface-100']"
+      class="w-9 h-9 rounded-md grid place-items-center"
+      :class="[
+        store.currentPage <= 1
+          ? 'opacity-40 cursor-default'
+          : 'cursor-pointer hover:bg-surface-100',
+      ]"
     >
       <ChevronLeft class="size-5" />
     </div>
 
     <div
       v-for="page in pages"
-      @click="goToPage(page)"
-      class="w-9 h-9 rounded-md cursor-pointer grid place-items-center"
+      @click="page !== -1 && goToPage(page)"
+      class="w-9 h-9 rounded-md grid place-items-center"
       :class="[
         page === store.currentPage
-          ? 'font-medium text-primary-400'
-          : 'hover:bg-surface-100',
+          ? 'cursor-pointer font-medium text-primary-700 bg-primary-50'
+          : page === -1
+            ? 'cursor-default'
+            : 'cursor-pointer hover:bg-surface-100',
       ]"
     >
       {{ page === -1 ? "..." : page }}
@@ -43,11 +49,11 @@ const pages = computed(() =>
     <!-- 下一页 -->
     <div
       @click="nextPage"
-      class="w-9 h-9 rounded-md cursor-pointer grid place-items-center"
+      class="w-9 h-9 rounded-md grid place-items-center"
       :class="[
         store.currentPage >= store.totalPages
-          ? 'opacity-40'
-          : 'hover:bg-surface-100',
+          ? 'opacity-40 cursor-default'
+          : 'cursor-pointer hover:bg-surface-100',
       ]"
     >
       <ChevronRight class="size-5" />
