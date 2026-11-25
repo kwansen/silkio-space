@@ -2,7 +2,6 @@
 /* OverlayScrollbars 样式必须在此引入（不要放回 .vue 组件的 script 里），
    统一走 CSS @import，避免构建差异导致样式丢失 */
 @import "overlayscrollbars/overlayscrollbars.css";
-@import "./scrollbar.css";
 @import "./ghost.css";
 
 /* 主题色（紫）：四个层次按用途使用
@@ -20,13 +19,16 @@
 /* 全局文字色 token：改主题色只需改这里。
    text-foreground           正文（=700）
    text-muted-foreground     小字/辅助文字（=400）
-   text-foreground-600       图标/文字 hover 态（=600）
    裸 CSS / canvas 传参：var(--color-foreground) 等 */
 @theme {
   --color-foreground: var(--color-neutral-700);
   --color-muted-foreground: var(--color-neutral-400);
 }
 
+/* 图标色 token（icon 系）：
+   text-icon-300   占位、禁用、极弱图标
+   text-icon-500   图标默认色
+   text-icon-700   图标 hover / 激活态 */
 @theme {
   --color-icon-300: var(--color-neutral-300);
   --color-icon-500: var(--color-neutral-500);

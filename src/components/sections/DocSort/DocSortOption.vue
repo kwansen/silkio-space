@@ -84,18 +84,18 @@ const handleClickBtn = () => {
 </script>
 
 <template>
-  <div class="flex items-center h-16 px-5 gap-4 border-b border-primary-400">
+  <div class="flex items-center h-16 px-5 gap-4 border-b border-primary-200">
     <div
       v-for="i in list"
       class="select-none relative cursor-pointer"
       @click="handleClick(i.key)"
     >
-      <span :class="i.key === sort ? 'text-primary-400' : ''">
+      <span :class="i.key === sort ? 'text-primary-700' : ''">
         {{ i.show }}
       </span>
       <div
         class="w-full h-1 absolute top-full left-0 rounded-full"
-        :class="i.key === sort ? 'bg-primary-50' : ''"
+        :class="i.key === sort ? 'bg-primary-200' : ''"
       />
     </div>
 

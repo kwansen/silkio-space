@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { autoUpdate, flip, offset, useFloating } from "@floating-ui/vue";
 import { Btn } from "./type";
-import { ref, useTemplateRef } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 
 interface Prop {
   b: Btn;
@@ -17,21 +17,23 @@ const { floatingStyles } = useFloating(target, floating, {
   whileElementsMounted: autoUpdate,
 });
 
-defineProps<Prop>();
+const props = defineProps<Prop>();
+
+const stateClass = computed(() => {
+  const b = props.b;
+  // 激活样式
+  if (b.active()) return "bg-primary-200 text-primary-700";
+  // 不可用样式
+  if (b.disabled()) return "text-icon-700";
+  // 正常样式
+  return "text-icon-700 hover:bg-surface-200";
+});
 </script>
 <template>
   <div
     ref="target"
     class="group size-8 shrink-0 rounded-md grid place-items-center relative"
-    :class="[
-      b.active()
-        ? 'bg-primary-50 text-primary-400'
-        : b.disabled()
-          ? 'text-muted-foreground'
-          : 'text-muted-foreground hover:text-foreground',
-      !b.active() && !b.disabled() ? 'hover:bg-surface-200' : '',
-      b.disabled() ? 'opacity-30' : 'cursor-pointer',
-    ]"
+    :class="[stateClass, b.disabled() ? 'opacity-30' : 'cursor-pointer']"
     @click="b.action()"
     @mouseenter="hovered = true"
     @mouseleave="hovered = false"

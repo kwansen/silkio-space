@@ -38,7 +38,7 @@ defineProps<Props>();
         @click="uiStore.setLeftbarOption('docEntries')"
         :class="
           uiStore.leftbarOption === 'docEntries'
-            ? 'bg-primary-50'
+            ? 'bg-primary-400 text-white'
             : 'hover:bg-surface-100'
         "
       >
@@ -49,7 +49,7 @@ defineProps<Props>();
         @click="uiStore.setLeftbarOption('toc')"
         :class="
           uiStore.leftbarOption === 'toc'
-            ? 'bg-primary-50'
+            ? 'bg-primary-400 text-white'
             : 'hover:bg-surface-100'
         "
       >

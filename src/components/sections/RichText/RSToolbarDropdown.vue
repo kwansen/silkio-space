@@ -10,7 +10,20 @@ interface Prop {
   buttons: Btn[];
 }
 
-defineProps<Prop>();
+const props = defineProps<Prop>();
+
+// 当前激活的按钮：触发器图标跟随它显示，无激活项时回退到固定图标
+const activeBtn = computed(() => props.buttons.find((b) => b.active()));
+
+// 与 RSToolbarBtn 同一套三态逻辑，仅色值不同（下拉项更浅）
+const stateClass = (b: Btn) => {
+  // 激活样式
+  if (b.active()) return "bg-primary-200 text-primary-700";
+  // 不可用样式
+  if (b.disabled()) return "text-icon-700";
+  // 正常样式
+  return "text-icon-700 hover:bg-surface-100";
+};
 
 const show = ref<boolean>(false);
 const target = useTemplateRef("target");
@@ -33,11 +46,11 @@ onClickOutside(
 <template>
   <div
     ref="target"
-    class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-muted-foreground hover:text-foreground cursor-pointer select-none"
+    class="px-1 h-7 mx-1 shrink-0 rounded-md flex justify-center items-center text-icon-700 cursor-pointer select-none"
     :class="show ? 'bg-surface-200' : 'hover:bg-surface-200'"
     @click="show = !show"
   >
-    <component :is="icon" class="size-5" />
+    <component :is="activeBtn?.icon ?? icon" class="size-5" />
     <ChevronDown class="size-3" />
   </div>
   <!-- Teleport 到 body，避免被工具栏 overflow-hidden 裁剪 -->
@@ -51,15 +64,7 @@ onClickOutside(
       <div
         v-for="b in buttons"
         class="px-4 h-12 flex items-center rounded-md cursor-pointer"
-        :class="[
-          b.active()
-            ? 'bg-primary-50 text-primary-400'
-            : b.disabled()
-              ? 'text-muted-foreground'
-              : 'text-muted-foreground hover:text-foreground',
-          !b.active() && !b.disabled() ? 'hover:bg-surface-100' : '',
-          b.disabled() ? 'opacity-30' : '',
-        ]"
+        :class="[stateClass(b), b.disabled() ? 'opacity-30' : '']"
         @click="!b.disabled() && (b.action(), (show = false))"
       >
         <component :is="b.icon" class="size-5 mr-2" />
