@@ -20,7 +20,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <div class="h-10 flex items-center pl-1.5 select-none">
+  <div class="h-10 flex items-center pl-1.5 select-none bg-[rgb(244,244,244)]">
     <!-- 必须是编辑器窗口的archive模式、有激活的id且当前是富文本（tocApplicable）：
          切换按钮的意义在于目录/大纲互切，思维导图/流程图没有大纲，单挂一个
          「目录」tab 没有交互意义，整组隐藏 -->

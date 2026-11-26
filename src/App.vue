@@ -56,9 +56,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    class="w-screen h-screen flex flex-col overflow-hidden bg-[rgb(244,244,244)]"
-  >
+  <div class="w-screen h-screen flex flex-col overflow-hidden">
     <WindowControl
       v-if="label === 'main' || label === 'editor'"
       :label="label"

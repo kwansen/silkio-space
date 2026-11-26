@@ -23,6 +23,8 @@
     "fs:allow-read-file",
     "autostart:default",
     "log:default",
+    "updater:default",
+    "process:allow-restart",
     "global-shortcut:allow-unregister-all",
     "global-shortcut:allow-register-all",
     "global-shortcut:allow-register",

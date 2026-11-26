@@ -65,7 +65,7 @@ onUnmounted(() => {
 
 <template>
   <div class="w-full h-full flex">
-    <div class="w-10 h-full">
+    <div class="w-10 h-full bg-[rgb(244,244,244)]">
       <DocTabs />
     </div>
     <div class="flex-1 pr-2 pb-2">
