@@ -59,7 +59,7 @@
         "enable": true,
         "scope": ["$APPDATA/**/*"]
       },
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost"
     }
   },
   "plugins": {
@@ -72,6 +72,7 @@
     }
   },
   "bundle": {
+    "createUpdaterArtifacts": true,
     "active": true,
     "targets": "all",
     "icon": [

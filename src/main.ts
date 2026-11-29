@@ -7,6 +7,7 @@ import { initDb } from "./infrastructure/db/index.ts";
 import { ensureIndexConsistency, useDocSvc } from "./services/document.ts";
 import { gcOrphanImages } from "./services/imageGc.ts";
 import { useFdSvc } from "./services/folder.ts";
+import { startSyncScheduler } from "./services/syncScheduler.ts";
 import "@/assets/main.css";
 
 const app = createApp(App);
@@ -49,6 +50,8 @@ if (getCurrentWindow().label === "main") {
     ensureIndexConsistency().catch((e) =>
       console.error("索引一致性校验失败", e),
     );
+    // 云同步调度器：定时增量推送 + 每日首次启动/网络恢复全量比对
+    startSyncScheduler();
   })();
 }
 app.mount("#app");

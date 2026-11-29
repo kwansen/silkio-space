@@ -14,10 +14,9 @@
     "noEmit": true,
     "jsx": "preserve",
 
-    /* Path alias */
-    "baseUrl": ".",
+    /* Path alias：TS 4.1+ 无需 baseUrl，路径相对 tsconfig.json 解析 */
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
 
     /* Linting */

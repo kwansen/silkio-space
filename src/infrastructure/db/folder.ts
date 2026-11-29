@@ -57,7 +57,7 @@ export const useFolderDb = () => {
           `SELECT MAX(sort_order) AS max FROM (
              SELECT sort_order FROM folders WHERE parent_id = $1
              UNION ALL
-             SELECT sort_order FROM folder_document WHERE folder_id = $1
+             SELECT sort_order FROM folder_document WHERE folder_id = $1 AND deleted_at IS NULL
            )`,
           [parentId],
         )
@@ -66,7 +66,7 @@ export const useFolderDb = () => {
              SELECT sort_order FROM folders WHERE parent_id IS NULL
              UNION ALL
              SELECT sort_order FROM folder_document
-             WHERE folder_id IN (SELECT id FROM folders WHERE parent_id IS NULL)
+             WHERE folder_id IN (SELECT id FROM folders WHERE parent_id IS NULL) AND deleted_at IS NULL
            )`,
         );
     return rows[0]?.max ?? -1;
@@ -162,26 +162,27 @@ export const useFolderDb = () => {
     id: string,
     sortOrder: number,
   ): Promise<void> => {
-    await db.execute("UPDATE folders SET sort_order = $1 WHERE id = $2", [
-      sortOrder,
-      id,
-    ]);
-  };
-
-  // 元函数：软删除单个归档（仅标记 deleted_at，后代不标记——树查询统一过滤不可达；
-  // folder_document 关联保留，恢复后归档成员关系原地回归。文档本体与文档关联均不受影响）
-  const remove = async (db: Database, id: string): Promise<void> => {
     await db.execute(
-      "UPDATE folders SET deleted_at = $1 WHERE id = $2",
-      [Date.now(), id],
+      "UPDATE folders SET sort_order = $1, updated_at = $3 WHERE id = $2",
+      [sortOrder, id, Date.now()],
     );
   };
 
-  // 元函数：恢复单个软删除归档（清除 deleted_at 标记，其子树随之重新可见）
+  // 元函数：软删除单个归档（标记 deleted_at 并同步刷新 updated_at；
+  // 后代不标记，树查询统一过滤不可达；folder_document 关联保留，恢复后成员关系回归）
+  const remove = async (db: Database, id: string): Promise<void> => {
+    const now = Date.now();
+    await db.execute(
+      "UPDATE folders SET deleted_at = $1, updated_at = $1 WHERE id = $2",
+      [now, id],
+    );
+  };
+
+  // 元函数：恢复单个软删除归档（清除墓碑并把恢复作为一次新写入，其子树随之重新可见）
   const restore = async (db: Database, id: string): Promise<void> => {
     await db.execute(
-      "UPDATE folders SET deleted_at = NULL WHERE id = $1",
-      [id],
+      "UPDATE folders SET deleted_at = NULL, updated_at = $1 WHERE id = $2",
+      [Date.now(), id],
     );
   };
 
@@ -206,7 +207,7 @@ export const useFolderDb = () => {
     const rows = await db.select<{ e: number }[]>(
       `SELECT EXISTS(
          SELECT 1 FROM folder_document
-         WHERE document_id = $1 AND folder_id IN (${placeholders})
+         WHERE document_id = $1 AND folder_id IN (${placeholders}) AND deleted_at IS NULL
        ) AS e`,
       [docId, ...ids],
     );
@@ -286,11 +287,12 @@ export const useFolderDb = () => {
   // 元函数：按传入 id 顺序批量重写 sort_order（0,1,2...），用于自由排序持久化
   // （同一函数服务两类场景：主窗口根归档排序、导航内同级子文件夹排序）
   const reorder = async (db: Database, ids: string[]): Promise<void> => {
+    const now = Date.now();
     for (let i = 0; i < ids.length; i++) {
-      await db.execute("UPDATE folders SET sort_order = $1 WHERE id = $2", [
-        i,
-        ids[i],
-      ]);
+      await db.execute(
+        "UPDATE folders SET sort_order = $1, updated_at = $3 WHERE id = $2",
+        [i, ids[i], now],
+      );
     }
   };
 
@@ -301,17 +303,18 @@ export const useFolderDb = () => {
     parentId: string,
     items: ChildRef[],
   ): Promise<void> => {
+    const now = Date.now();
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       if (item.kind === "folder") {
-        await db.execute("UPDATE folders SET sort_order = $1 WHERE id = $2", [
-          i,
-          item.id,
-        ]);
+        await db.execute(
+          "UPDATE folders SET sort_order = $1, updated_at = $3 WHERE id = $2",
+          [i, item.id, now],
+        );
       } else {
         await db.execute(
-          "UPDATE folder_document SET sort_order = $1 WHERE folder_id = $2 AND document_id = $3",
-          [i, parentId, item.id],
+          "UPDATE folder_document SET sort_order = $1, updated_at = $4 WHERE folder_id = $2 AND document_id = $3 AND deleted_at IS NULL",
+          [i, parentId, item.id, now],
         );
       }
     }
@@ -329,7 +332,7 @@ export const useFolderDb = () => {
         `SELECT d.*, fd.sort_order AS container_order
          FROM folder_document fd
          JOIN documents d ON d.id = fd.document_id AND d.deleted_at IS NULL
-         WHERE fd.folder_id = $1
+         WHERE fd.folder_id = $1 AND fd.deleted_at IS NULL
          ORDER BY fd.sort_order ASC`,
         [parentId],
       ),
@@ -399,7 +402,7 @@ export const useFolderDb = () => {
        SELECT d.*, fd.folder_id AS container_id, fd.sort_order AS container_order
        FROM folder_document fd
        JOIN documents d ON d.id = fd.document_id AND d.deleted_at IS NULL
-       WHERE fd.folder_id IN (SELECT id FROM sub)
+       WHERE fd.folder_id IN (SELECT id FROM sub) AND fd.deleted_at IS NULL
        ORDER BY fd.folder_id, fd.sort_order ASC`,
       [rootId],
     );

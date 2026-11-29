@@ -6,6 +6,8 @@ import { onUnmounted } from "vue";
 
 interface Props {
   label: string;
+  error?: string;
+  conflict?: boolean;
 }
 
 defineProps<Props>();
@@ -43,20 +45,29 @@ onUnmounted(() => end());
 <template>
   <div class="flex items-center justify-between py-2">
     <span>{{ label }}</span>
-    <div
-      class="w-32 py-1 text-center rounded-md cursor-pointer"
-      :class="isRecording ? 'bg-primary-50' : 'bg-surface-200'"
-      @click="handleClick"
-    >
-      <!-- 正在记录且有内容 -->
-      <div v-if="isRecording && shortcut">
-        {{ shortcutToShow(shortcut) }}
-      </div>
-      <!-- 正在记录但无内容 -->
-      <div v-if="isRecording && !shortcut" class="">正在录制…</div>
-      <!-- 没有记录 -->
-      <div v-if="!isRecording">
-        {{ shortcutToShow(v) }}
+    <div class="flex items-center gap-2">
+      <!-- 录制中取消冲突样式，避免干扰录制 -->
+      <span v-if="error && !isRecording" class="text-xs text-red-500">
+        {{ error }}
+      </span>
+      <div
+        class="w-32 py-1 text-center rounded-md cursor-pointer outline-none"
+        :class="[
+          isRecording ? 'bg-primary-50' : 'bg-surface-200',
+          (error || conflict) && !isRecording ? 'ring-1 ring-red-400' : '',
+        ]"
+        @click="handleClick"
+      >
+        <!-- 正在记录且有内容 -->
+        <div v-if="isRecording && shortcut">
+          {{ shortcutToShow(shortcut) }}
+        </div>
+        <!-- 正在记录但无内容 -->
+        <div v-if="isRecording && !shortcut" class="">正在录制…</div>
+        <!-- 没有记录 -->
+        <div v-if="!isRecording">
+          {{ shortcutToShow(v) }}
+        </div>
       </div>
     </div>
   </div>

@@ -79,12 +79,13 @@ export const useDocDb = () => {
     return ids;
   };
 
-  // 元函数：软删除单个文档（仅标记 deleted_at，本体与归档关联均保留，供恢复/回收站/未来同步）
+  // 元函数：软删除单个文档（标记 deleted_at 并同步刷新 updated_at，供回收站与同步 LWW 使用）
   const remove = async (db: Database, id: string): Promise<void> => {
-    await db.execute("UPDATE documents SET deleted_at = $1 WHERE id = $2", [
-      Date.now(),
-      id,
-    ]);
+    const now = Date.now();
+    await db.execute(
+      "UPDATE documents SET deleted_at = $1, updated_at = $1 WHERE id = $2",
+      [now, id],
+    );
   };
 
   // 元函数：批量软删除文档（同上）
@@ -95,16 +96,16 @@ export const useDocDb = () => {
     if (ids.length === 0) return;
     const placeholders = ids.map((_, i) => `$${i + 1}`).join(", ");
     await db.execute(
-      `UPDATE documents SET deleted_at = $${ids.length + 1} WHERE id IN (${placeholders})`,
+      `UPDATE documents SET deleted_at = $${ids.length + 1}, updated_at = $${ids.length + 1} WHERE id IN (${placeholders})`,
       [...ids, Date.now()],
     );
   };
 
-  // 元函数：恢复单个软删除文档（清除 deleted_at 标记）
+  // 元函数：恢复单个软删除文档（清除墓碑并把恢复作为一次新写入）
   const restore = async (db: Database, id: string): Promise<void> => {
     await db.execute(
-      "UPDATE documents SET deleted_at = NULL WHERE id = $1",
-      [id],
+      "UPDATE documents SET deleted_at = NULL, updated_at = $1 WHERE id = $2",
+      [Date.now(), id],
     );
   };
 
