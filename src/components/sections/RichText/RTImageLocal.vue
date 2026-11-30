@@ -4,10 +4,9 @@ import Close from "@/components/icons/Close.vue";
 import { ref, shallowRef } from "vue";
 import { useTemplateRef } from "vue";
 import { writeFile, mkdir, BaseDirectory } from "@tauri-apps/plugin-fs";
-import { convertFileSrc } from "@tauri-apps/api/core";
-import { appDataDir, join } from "@tauri-apps/api/path";
 import { Editor } from "@tiptap/vue-3";
 import { useRichtextStore } from "@/stores/richtextStore";
+import { SILKIO_IMAGE_SCHEME } from "@/utils/imageRef";
 
 interface Props {
   editor: Editor | undefined;
@@ -63,14 +62,15 @@ const handleConfirm = async () => {
     console.error;
   }
 
-  // 预览：用绝对路径字符串
-  const baseDir = await appDataDir();
-  const dir = await join(baseDir, "images", fileName.value);
-  console.log(dir);
-  const url = convertFileSrc(dir);
+  // content 存设备无关的 canonical 引用（silkio-image://<hash>.<ext>），
+  // 渲染由 SilkioImage 节点视图解析为本地文件，同步到其他设备后可补下
   props.editor
     ?.chain()
-    .setImage({ src: url, alt: "这是alt", title: "这是标题" })
+    .setImage({
+      src: `${SILKIO_IMAGE_SCHEME}${fileName.value}`,
+      alt: "这是alt",
+      title: "这是标题",
+    })
     .run();
 
   close();

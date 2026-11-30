@@ -5,7 +5,6 @@ import Document from "@tiptap/extension-document";
 import HardBreak from "@tiptap/extension-hard-break";
 import Heading from "@tiptap/extension-heading";
 import Highlight from "@tiptap/extension-highlight";
-import Image from "@tiptap/extension-image";
 import Italic from "@tiptap/extension-italic";
 import {
   getHierarchicalIndexes,
@@ -43,6 +42,7 @@ import { CustomHr } from "./CustomHr.ts";
 import { CustomCodeBlock } from "./CustomCodeBlock.ts";
 import { CustomLink } from "./CustomLink.ts";
 import { CustomShortcut } from "./customShortcut.ts";
+import { SilkioImage } from "./SilkioImage.ts";
 
 // 富文本完整扩展清单：与组件耦合的只有数学公式点击（弹窗状态）与目录更新（就绪信号），以回调注入
 export const createExtensions = (options: {
@@ -74,7 +74,7 @@ export const createExtensions = (options: {
   }),
   TextAlign.configure({ types: ["heading", "paragraph"] }),
   Highlight.configure({ multicolor: true }),
-  Image,
+  SilkioImage,
   Subscript,
   Superscript,
   BulletList,

@@ -14,6 +14,8 @@ import {
   type SyncConfig,
 } from "@/infrastructure/api/sync";
 import { useSearchApi } from "@/infrastructure/api/search";
+import { extractImageFileNames } from "@/utils/imageRef";
+import { ensureImagesDownloaded } from "@/services/imageSync";
 
 // localStorage 键名前缀（按 uid 隔离）
 const CURSOR_KEY_PREFIX = "silkio-sync-pull-cursor";
@@ -277,6 +279,24 @@ async function refreshDocIndexes(affectedDocIds: Set<string>): Promise<void> {
   }
 }
 
+// 拉取合并后为本批受影响文档补下缺失图片（直下签名 URL，失败只记日志由渲染占位兜底）
+async function ensureImagesForDocs(affectedDocIds: Set<string>): Promise<void> {
+  if (affectedDocIds.size === 0) return;
+  const db = getDb();
+  const ids = [...affectedDocIds];
+  const placeholders = ids.map((_, i) => `$${i + 1}`).join(", ");
+  const rows = await db.select<{ content: string | null }[]>(
+    `SELECT content FROM documents WHERE id IN (${placeholders})`,
+    ids,
+  );
+  const files = new Set<string>();
+  for (const row of rows) {
+    for (const name of extractImageFileNames(row.content)) files.add(name);
+  }
+  if (files.size === 0) return;
+  await ensureImagesDownloaded(files);
+}
+
 async function pullAndMerge(
   config: SyncConfig,
 ): Promise<{ pulled: number; applied: number }> {
@@ -297,6 +317,11 @@ async function pullAndMerge(
   }
 
   await refreshDocIndexes(affectedDocIds);
+  try {
+    await ensureImagesForDocs(affectedDocIds);
+  } catch {
+    // 图片补下失败不阻塞同步：渲染层占位，下一轮同步或渲染时自动重试
+  }
   return { pulled, applied };
 }
 //#endregion

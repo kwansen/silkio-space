@@ -6,6 +6,8 @@
 import { fetch } from "@tauri-apps/plugin-http";
 import { error as logError, info as logInfo } from "@tauri-apps/plugin-log";
 import type { Database } from "@/infrastructure/db";
+import { extractImageFileNames } from "@/utils/imageRef";
+import { ensureImagesUploaded } from "@/services/imageSync";
 
 export const SYNC_CONFIG_KEY = "silkio-space-sync-config";
 export const SYNC_BATCH_SIZE = 200;
@@ -48,11 +50,11 @@ export interface Entitlement {
   expiresAt?: number | null;
 }
 
-async function authorizedRequest(
+// 带会话令牌的 JSON 请求（图片直传接口等服务复用）
+export async function authorizedRequest(
   path: string,
   method: "GET" | "POST" = "GET",
-): Promise<Record<string, unknown>> {
-  const config = loadSyncConfig();
+): Promise<Record<string, unknown>> {  const config = loadSyncConfig();
   if (!config.token) throw new Error("请先登录后再操作");
   const response = await fetch(apiUrl(path), {
     method,
@@ -379,6 +381,52 @@ export async function pushPendingChanges(
         continue;
       }
 
+      // 图片预传：本批文档引用的图片先直传远端；直传失败的文档本批暂缓（队列保留，下轮重试），
+      // 避免文档行被清除后图片永远缺失。本地文件缺失的图片（拉取后未下载完等）无法预传，
+      // 相关文档照常推送，由渲染占位与后续轮次兜底。
+      // 图片网关整体不可用（接口异常/未配置）时降级为直接推送，不阻塞文字同步。
+      const entries = rows.map((row, index) => ({ row, upsert: upserts[index] }));
+      let pushableEntries = entries;
+      const imageFiles = new Set<string>();
+      for (const { upsert } of entries) {
+        if (upsert.entityType !== "document") continue;
+        for (const name of extractImageFileNames(upsert.payload.content)) {
+          imageFiles.add(name);
+        }
+      }
+      if (imageFiles.size > 0) {
+        try {
+          const failed = await ensureImagesUploaded(imageFiles);
+          if (failed.size > 0) {
+            const deferredKeys = new Set(
+              entries
+                .filter(
+                  ({ upsert }) =>
+                    upsert.entityType === "document" &&
+                    [...extractImageFileNames(upsert.payload.content)].some(
+                      (name) => failed.has(name),
+                    ),
+                )
+                .map(({ row }) => itemKey(row.entity_type, row.entity_id)),
+            );
+            pushableEntries = entries.filter(
+              ({ row }) => !deferredKeys.has(itemKey(row.entity_type, row.entity_id)),
+            );
+            if (pushableEntries.length < entries.length) {
+              await syncLog(
+                "info",
+                `${entries.length - pushableEntries.length} 个文档因图片直传失败本批暂缓`,
+              );
+            }
+          }
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          await syncLog("error", `图片预传检查失败，降级直接推送：${message}`);
+        }
+      }
+      if (pushableEntries.length === 0) break;
+
+      const pushUpserts = pushableEntries.map(({ upsert }) => upsert);
       const pushTombstones: PushTombstone[] = tombstones.map((row) => ({
         entityType: row.entity_type,
         entityId: row.entity_id,
@@ -387,7 +435,7 @@ export async function pushPendingChanges(
 
       let result: PushResponse;
       try {
-        result = await postChanges(config, upserts, pushTombstones);
+        result = await postChanges(config, pushUpserts, pushTombstones);
       } catch (error) {
         // 网络失败 / 未开通权限：保留所有行，等下一轮重试
         const message = error instanceof Error ? error.message : String(error);

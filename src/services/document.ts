@@ -11,6 +11,7 @@ import {
   type DocIndexInput,
 } from "@/infrastructure/api/search.ts";
 import { Doc, ScoredDoc } from "@/types/doc";
+import { normalizeContentImages } from "@/utils/imageRef";
 
 // 每页文档数量（列表分页与页码计算共用，唯一定义处）
 export const PAGE_SIZE = 10;
@@ -31,9 +32,14 @@ export const useDocSvc = () => {
   // 元函数：组装搜索索引元函数集合
   const searchApi = useSearchApi();
 
-  // 元函数：创建文档并同步创建索引
+  // 元函数：创建文档并同步创建索引（content 中的历史本机图片路径规范化为 canonical 引用）
   const create = async (params: CreateDocParams = {}): Promise<string> => {
-    const id = await docDb.create(db, params);
+    const id = await docDb.create(db, {
+      ...params,
+      ...(params.content !== undefined
+        ? { content: normalizeContentImages(params.content) }
+        : {}),
+    });
     const doc = await docDb.getById(db, id);
     if (doc) await searchApi.createDocIndex(toIndexInput(doc));
     return id;
@@ -96,8 +102,14 @@ export const useDocSvc = () => {
   };
 
   // 元函数：更新文档，仅当 title/content 变化时同步重建索引（单次提交内先删后加，原子生效）
+  // content 变化时先规范化历史本机图片路径为 canonical 引用（幂等，无历史路径则原样）
   const update = async (id: string, params: UpdateDocParams): Promise<void> => {
-    await docDb.update(db, id, params);
+    await docDb.update(db, id, {
+      ...params,
+      ...(params.content !== undefined
+        ? { content: normalizeContentImages(params.content) }
+        : {}),
+    });
     // 元函数：判断更新是否涉及索引字段（title/content/plain_text）
     const needIndex =
       "title" in params || "content" in params || "plain_text" in params;
@@ -110,7 +122,18 @@ export const useDocSvc = () => {
   const updateMany = async (
     list: { id: string; params: UpdateDocParams }[] = [],
   ): Promise<void> => {
-    await docDb.updateMany(db, list);
+    await docDb.updateMany(
+      db,
+      list.map(({ id, params }) => ({
+        id,
+        params: {
+          ...params,
+          ...(params.content !== undefined
+            ? { content: normalizeContentImages(params.content) }
+            : {}),
+        },
+      })),
+    );
     const docs = (
       await Promise.all(list.map(({ id }) => docDb.getById(db, id)))
     ).filter((d): d is Doc => d !== null);
