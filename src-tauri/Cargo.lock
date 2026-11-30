@@ -4690,7 +4690,7 @@ dependencies = [
 
 [[package]]
 name = "silkio-space-desktop"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "once_cell",
  "serde",
